@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-photos-v1",
+  "ontologyApiName": "networkAwaiAppPhotos",
+  "ontologySha256": "cc22fb98ffcb6b667c0b49af03ff5d2ca9acea85ddbea882db75ab7b3bd835ae",
+  "ontologyMetadataSha256": "6bffbe66f650317bc37ca2c9cd5fd0ec72a17a21cd561dbe2abdf52fa98dfd18",
+  "sdkTreeSha256": "04854a7917eb5519f40f41d47aac63086003c6b13638bc79221c87725c9e53fe",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "364db8af3a061457f28272ccd937478c2bfae63bf04966edbd515021f1b364ad"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d5c0a5ff4a3e46cdf538e911cdf628640988a0c44e56026ae070a02ffb9da6c6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4b16bde02856e7e2f1b54782cefd5a3baa1b35a611c1187f30f51adbd8be343c"
+    },
+    {
+      "path": "sdk/ontology/actions/applyOrientTransform.ts",
+      "sha256": "efb7db4c1eea852d54f968016622322f6bf9f9fa38d0b6c19b4b7202fae58d67"
+    },
+    {
+      "path": "sdk/ontology/actions/createPhotoAlbum.ts",
+      "sha256": "1fac419a3ca74e305aabf0162098f46ecaa6d568a6e0b7b140bd02f4ddd723f1"
+    },
+    {
+      "path": "sdk/ontology/actions/extractPhotoMetadata.ts",
+      "sha256": "66b041ba4f7762ab98855e8fa7e4587055eff1f3f546ecc5d17b7fb083dc460b"
+    },
+    {
+      "path": "sdk/ontology/actions/flagFallbackDate.ts",
+      "sha256": "a51a4f2429df8072c41ffb3b3bf179b8302f4ba8ccf230fee1cb3093d90494fa"
+    },
+    {
+      "path": "sdk/ontology/actions/grantMetadataPermission.ts",
+      "sha256": "4c181f3975f19e57a687977a2f5984350f1517167da18ee85732f90af9604d8f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4545502ff0c762e2041d81b57cbfee9b5a527589d1c26553cd803362500c612d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3c8458067c2ca49ef1915610efa92804f6544dd4bbe6022c0bc829bf4dc816be"
+    },
+    {
+      "path": "sdk/ontology/objects/OrientTransform.ts",
+      "sha256": "36c235a5d6079b173d02f671370673af36d959b0154391114f6470ac6d1eb3ba"
+    },
+    {
+      "path": "sdk/ontology/objects/PermissionGrant.ts",
+      "sha256": "38ab7e205520cb1b1a23e2e1e61eebb5a5a1898651602d6c158267074e00fc18"
+    },
+    {
+      "path": "sdk/ontology/objects/PhotoAlbum.ts",
+      "sha256": "f1f652c8016cff7aa7736c55e21f30d192cad5ad484e72f200b8b093aca5c56d"
+    },
+    {
+      "path": "sdk/ontology/objects/PhotoFile.ts",
+      "sha256": "a3034ebcc4e39dd62132ddadc155f457a28cfd9aa5350fc1c56812cdfbe7424a"
+    },
+    {
+      "path": "sdk/ontology/objects/PhotoMetadata.ts",
+      "sha256": "2ac634b0230de3b7c0f912f2ff6e1fe7a577c9213132f8fa244ade9c676721b5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
