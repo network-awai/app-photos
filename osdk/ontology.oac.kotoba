@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-photos
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.appphotos.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-photos")
+  (:iri-base "https://itonami.cloud/ns/app-photos#")
+
+  (class :app-photos/PhotoAlbum
+    (:extends [:kotoba/Resource])
+    (:implements [:app-photos/DomainGovernedArtifact])
+    (:primary-key :app-photos/entityId)
+    (:required [:app-photos/entityId :app-photos/albumName :app-photos/sourcePath :app-photos/isActive])
+    (:invariant "An album must have at least one PhotoFile before any PermissionGrant can be issued against it.")
+    (:meaning "aggregate-root"))
+
+  (class :app-photos/PhotoFile
+    (:extends [:kotoba/Resource])
+    (:implements [:app-photos/DomainGovernedArtifact])
+    (:primary-key :app-photos/entityId)
+    (:required [:app-photos/entityId :app-photos/fileName :app-photos/fileSizeBytes :app-photos/fileModifiedAt :app-photos/fileExtension])
+    (:invariant "timeSource must be exactly 'exif' or 'file-modified'; mixing sources within a single metadata record is forbidden.")
+    (:meaning "value-object"))
+
+  (class :app-photos/PhotoMetadata
+    (:extends [:kotoba/Resource])
+    (:implements [:app-photos/DomainGovernedArtifact])
+    (:primary-key :app-photos/entityId)
+    (:required [:app-photos/entityId :app-photos/capturedAt :app-photos/timeSource :app-photos/cameraMake :app-photos/cameraModel :app-photos/isoSpeed :app-photos/focalLengthMm])
+    (:invariant "grantStatus must be one of 'granted', 'denied', or 'metadata-only-denied'; metadata-only-denied is distinct from both granted and denied.")
+    (:meaning "enumeration-concept"))
+
+  (class :app-photos/PermissionGrant
+    (:extends [:kotoba/Resource])
+    (:implements [:app-photos/DomainGovernedArtifact])
+    (:primary-key :app-photos/entityId)
+    (:required [:app-photos/entityId :app-photos/capabilityName :app-photos/grantStatus :app-photos/grantedAt :app-photos/revokedAt])
+    (:invariant "transformSucceeded must be true if and only if originalOrientation differs from targetOrientation; no-op transforms are rejected.")
+    (:meaning "event-sourcing-concept"))
+
+  (class :app-photos/OrientTransform
+    (:extends [:kotoba/Resource])
+    (:implements [:app-photos/DomainGovernedArtifact])
+    (:primary-key :app-photos/entityId)
+    (:required [:app-photos/entityId :app-photos/originalOrientation :app-photos/targetOrientation :app-photos/transformedAt :app-photos/transformSucceeded])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of an orientation correction applied to a photo via the photos_orient WASM module."))
+
+  (relation :app-photos/albumContainsPhoto
+    (:from :app-photos/PhotoAlbum)
+    (:to :app-photos/PhotoFile)
+    (:foreign-key :app-photos/entityId))
+
+  (relation :app-photos/photoHasMetadata
+    (:from :app-photos/PhotoFile)
+    (:to :app-photos/PhotoMetadata)
+    (:foreign-key :app-photos/entityId))
+
+  (relation :app-photos/albumHasPermission
+    (:from :app-photos/PhotoAlbum)
+    (:to :app-photos/PermissionGrant)
+    (:foreign-key :app-photos/entityId))
+
+  (relation :app-photos/photoHasOrientTransform
+    (:from :app-photos/PhotoFile)
+    (:to :app-photos/OrientTransform)
+    (:foreign-key :app-photos/entityId))
+
+  (action :app-photos/create-photo-album
+    (:target :app-photos/PhotoAlbum)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new photo album from a browsed filesystem directory."))
+
+  (action :app-photos/grant-metadata-permission
+    (:target :app-photos/PermissionGrant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grants or revokes image/metadata capability for an album, including the metadata-only-denied state."))
+
+  (action :app-photos/extract-photo-metadata
+    (:target :app-photos/PhotoMetadata)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reads EXIF metadata from a photo file, recording the time source used (exif vs file-modified fallback)."))
+
+  (action :app-photos/apply-orient-transform
+    (:target :app-photos/OrientTransform)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies an orientation correction to a photo using the photos_orient WASM module."))
+
+  (action :app-photos/flag-fallback-date
+    (:target :app-photos/PhotoMetadata)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a metadata record as using a filesystem fallback date, triggering the File date badge."))
+
+)
