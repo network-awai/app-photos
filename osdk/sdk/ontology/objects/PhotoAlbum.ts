@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PhotoFile } from './PhotoFile.js';
 import type { PermissionGrant } from './PermissionGrant.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,19 +21,24 @@ import type {
 export namespace PhotoAlbum {
   export type PropertyKeys =
     | 'albumName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'sourcePath'
+    | 'isArchived'
+    | 'ontologyVerificationState'
+    | 'photoCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly permissionGrants: PermissionGrant.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly grantingRecord: $SingleLinkAccessor<PermissionGrant>;
     readonly photoFiles: PhotoFile.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -41,6 +48,12 @@ export namespace PhotoAlbum {
      *   display name: 'AlbumName'
      */
     readonly albumName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +87,27 @@ export namespace PhotoAlbum {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsArchived'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isArchived: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourcePath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourcePath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PhotoCount'
+     */
+    readonly photoCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,7 +150,7 @@ export interface PhotoAlbum extends $ObjectTypeDefinition {
     strictProps: PhotoAlbum.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PhotoAlbum';
-    description: 'A top-level album grouping photos browsed from a filesystem directory via fs/browse.';
+    description: 'A user-created album that groups photo files and their extracted metadata into a browsable collection.';
     displayName: 'Photo Album';
     icon: {
       type: 'blueprint';
@@ -134,14 +159,16 @@ export interface PhotoAlbum extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      permissionGrants: $ObjectMetadata.Link<PermissionGrant, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      grantingRecord: $ObjectMetadata.Link<PermissionGrant, false>;
       photoFiles: $ObjectMetadata.Link<PhotoFile, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -153,6 +180,12 @@ export interface PhotoAlbum extends $ObjectTypeDefinition {
        *   display name: 'AlbumName'
        */
       albumName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +219,27 @@ export interface PhotoAlbum extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsArchived'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourcePath'
+       *   display name: 'OntologyVerificationState'
        */
-      sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PhotoCount'
+       */
+      photoCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -14,11 +14,17 @@ export namespace extractPhotoMetadata {
     cameraMake: {
       displayName: 'CameraMake';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     cameraModel: {
       displayName: 'CameraModel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -53,23 +59,35 @@ export namespace extractPhotoMetadata {
       nullable: false;
       type: 'string';
     };
-    focalLengthMm: {
-      displayName: 'FocalLengthMm';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isoSpeed: {
-      displayName: 'IsoSpeed';
+    isFallbackDate: {
+      displayName: 'IsFallbackDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    orientationDegrees: {
+      displayName: 'OrientationDegrees';
       multiplicity: false;
       nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     timeSource: {
       displayName: 'TimeSource';
@@ -92,12 +110,14 @@ export namespace extractPhotoMetadata {
   };
 
   /**
-   * Reads EXIF metadata from a photo file, recording the time source used (exif vs file-modified fallback).
+   * Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file.
    */
   export interface Params {
-    readonly cameraMake: ActionParam.PrimitiveType<'string'>;
+    readonly cameraMake?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly cameraModel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,11 +129,15 @@ export namespace extractPhotoMetadata {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly focalLengthMm?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isoSpeed?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isFallbackDate: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly orientationDegrees?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly timeSource: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace extractPhotoMetadata {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Reads EXIF metadata from a photo file, recording the time source used (exif vs file-modified fallback).
+     * Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: extractPhotoMetadata.Params,
@@ -140,22 +164,25 @@ export namespace extractPhotoMetadata {
 }
 
 /**
- * Reads EXIF metadata from a photo file, recording the time source used (exif vs file-modified fallback).
+ * Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cameraMake
+ * @param {ActionParam.PrimitiveType<"string">} [cameraMake]
  * @param {ActionParam.PrimitiveType<"string">} [cameraModel]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [focalLengthMm]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [isoSpeed]
+ * @param {ActionParam.PrimitiveType<"boolean">} isFallbackDate
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [orientationDegrees]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} timeSource
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace extractPhotoMetadata {
 export interface extractPhotoMetadata extends ActionDefinition<extractPhotoMetadata.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'extractPhotoMetadata';
-    description: 'Reads EXIF metadata from a photo file, recording the time source used (exif vs file-modified fallback).';
+    description: 'Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file.';
     displayName: 'Extract Photo Metadata';
     modifiedEntities: {
       PhotoMetadata: {

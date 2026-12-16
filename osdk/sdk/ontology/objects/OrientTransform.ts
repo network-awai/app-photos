@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhotoFile } from './PhotoFile.js';
+import type { PhotoMetadata } from './PhotoMetadata.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,37 @@ import type {
 
 export namespace OrientTransform {
   export type PropertyKeys =
+    | 'appliedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originalOrientation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceOrientation'
     | 'targetOrientation'
-    | 'transformedAt'
-    | 'transformSucceeded'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourcePhoto: $SingleLinkAccessor<PhotoFile>;
+    readonly sourceMetadata: $SingleLinkAccessor<PhotoMetadata>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AppliedAt'
+     */
+    readonly appliedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +81,27 @@ export namespace OrientTransform {
     /**
      *   property status: active
      *
-     *   display name: 'OriginalOrientation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originalOrientation: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceOrientation'
+     */
+    readonly sourceOrientation: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TargetOrientation'
      */
     readonly targetOrientation: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TransformedAt'
-     */
-    readonly transformedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TransformSucceeded'
-     */
-    readonly transformSucceeded: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface OrientTransform extends $ObjectTypeDefinition {
     strictProps: OrientTransform.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OrientTransform';
-    description: 'A record of an orientation correction applied to a photo via the photos_orient WASM module.';
+    description: 'A computed orient correction record produced by the photos_orient WASM module, normalizing image orientation.';
     displayName: 'Orient Transform';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,30 @@ export interface OrientTransform extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourcePhoto: $ObjectMetadata.Link<PhotoFile, false>;
+      sourceMetadata: $ObjectMetadata.Link<PhotoMetadata, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AppliedAt'
+       */
+      appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +210,27 @@ export interface OrientTransform extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginalOrientation'
+       *   display name: 'OntologyVerificationState'
        */
-      originalOrientation: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceOrientation'
+       */
+      sourceOrientation: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TargetOrientation'
        */
       targetOrientation: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TransformedAt'
-       */
-      transformedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TransformSucceeded'
-       */
-      transformSucceeded: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
