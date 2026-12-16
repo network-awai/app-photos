@@ -1,0 +1,27 @@
+2026-12-16T15:16:02.194Z launch main
+2026-12-16T15:16:04.424Z shot 01-photos-empty.png
+2026-12-16T15:16:07.162Z tap {"label":"ライブラリ","role":"nav"} @1188,928
+2026-12-16T15:16:08.503Z tap {"text":"サンプルを入れる"} @116,176
+2026-12-16T15:16:11.406Z tap {"label":"写真","role":"nav"} @732,928
+2026-12-16T15:16:14.418Z shot 02-photos-by-day.png
+2026-12-16T15:16:14.857Z tap {"text":"pho-beach"} @73,783
+2026-12-16T15:16:17.651Z shot 03-photo-view.png
+2026-12-16T15:16:18.091Z tap {"label":"右に回転"} @72,524
+2026-12-16T15:16:20.536Z shot 04-photo-rotated.png
+2026-12-16T15:16:21.019Z tap {"label":"共有"} @296,524
+2026-12-16T15:16:22.365Z tap {"text":"リンクを知っている人"} @960,492
+2026-12-16T15:16:23.708Z tap {"label":"次へ"} @1178,618
+2026-12-16T15:16:25.327Z shot 05-share-consent.png
+2026-12-16T15:16:25.822Z tap {"label":"やめる"} @1001,667
+2026-12-16T15:16:26.829Z back
+2026-12-16T15:16:28.169Z tap {"label":"アルバム","role":"nav"} @884,928
+2026-12-16T15:16:30.971Z shot 06-albums.png
+2026-12-16T15:16:31.409Z tap {"text":"Summer"} @98,183
+2026-12-16T15:16:34.221Z shot 07-album.png
+2026-12-16T15:16:34.319Z back
+2026-12-16T15:16:35.660Z tap {"label":"人物","role":"nav"} @1036,928
+2026-12-16T15:16:38.505Z shot 08-people.png
+2026-12-16T15:16:38.941Z tap {"label":"ライブラリ","role":"nav"} @1188,928
+2026-12-16T15:16:41.849Z shot 09-library.png
+2026-12-16T15:16:44.624Z launch network.awai.intent.action.OPEN_OBJECT
+2026-12-16T15:16:46.907Z shot 10-opened-from-drive.png
