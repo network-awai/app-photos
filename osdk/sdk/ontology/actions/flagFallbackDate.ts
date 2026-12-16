@@ -11,23 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagFallbackDate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cameraMake: {
-      displayName: 'CameraMake';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    cameraModel: {
-      displayName: 'CameraModel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
-    };
-    capturedAt: {
-      displayName: 'CapturedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,11 +41,11 @@ export namespace flagFallbackDate {
       nullable: false;
       type: 'string';
     };
-    focalLengthMm: {
-      displayName: 'FocalLengthMm';
+    flaggedAt: {
+      displayName: 'FlaggedAt';
       multiplicity: false;
-      nullable: true;
-      type: 'double';
+      nullable: false;
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -65,16 +53,28 @@ export namespace flagFallbackDate {
       nullable: false;
       type: 'string';
     };
-    isoSpeed: {
-      displayName: 'IsoSpeed';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    timeSource: {
-      displayName: 'TimeSource';
+    isFlagged: {
+      displayName: 'IsFlagged';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reason: {
+      displayName: 'Reason';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,14 +92,10 @@ export namespace flagFallbackDate {
   };
 
   /**
-   * Marks a metadata record as using a filesystem fallback date, triggering the File date badge.
+   * Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI.
    */
   export interface Params {
-    readonly cameraMake: ActionParam.PrimitiveType<'string'>;
-
-    readonly cameraModel?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +105,17 @@ export namespace flagFallbackDate {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly focalLengthMm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly flaggedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isoSpeed?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isFlagged: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly timeSource: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reason: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +125,7 @@ export namespace flagFallbackDate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a metadata record as using a filesystem fallback date, triggering the File date badge.
+     * Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagFallbackDate.Params,
@@ -140,33 +140,33 @@ export namespace flagFallbackDate {
 }
 
 /**
- * Marks a metadata record as using a filesystem fallback date, triggering the File date badge.
+ * Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cameraMake
- * @param {ActionParam.PrimitiveType<"string">} [cameraModel]
- * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [focalLengthMm]
+ * @param {ActionParam.PrimitiveType<"timestamp">} flaggedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [isoSpeed]
- * @param {ActionParam.PrimitiveType<"string">} timeSource
+ * @param {ActionParam.PrimitiveType<"boolean">} isFlagged
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} reason
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagFallbackDate extends ActionDefinition<flagFallbackDate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagFallbackDate';
-    description: 'Marks a metadata record as using a filesystem fallback date, triggering the File date badge.';
+    description: 'Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI.';
     displayName: 'Flag Fallback Date';
     modifiedEntities: {
-      PhotoMetadata: {
+      FallbackDateFlag: {
         created: true;
         modified: false;
       };

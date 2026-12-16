@@ -3,7 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PhotoAlbum } from './PhotoAlbum.js';
 import type { PhotoMetadata } from './PhotoMetadata.js';
-import type { OrientTransform } from './OrientTransform.js';
+import type { FallbackDateFlag } from './FallbackDateFlag.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +19,34 @@ import type {
 
 export namespace PhotoFile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fileExtension'
     | 'fileModifiedAt'
-    | 'fileName'
+    | 'filePath'
     | 'fileSizeBytes'
     | 'governanceStatus'
+    | 'isMetadataDenied'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly album: $SingleLinkAccessor<PhotoAlbum>;
+    readonly fallbackFlags: FallbackDateFlag.ObjectSet;
     readonly metadataRecords: PhotoMetadata.ObjectSet;
-    readonly orientTransforms: OrientTransform.ObjectSet;
-    readonly parentAlbum: $SingleLinkAccessor<PhotoAlbum>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,21 +74,15 @@ export namespace PhotoFile {
     /**
      *   property status: active
      *
-     *   display name: 'FileExtension'
-     */
-    readonly fileExtension: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'FileModifiedAt'
      */
     readonly fileModifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FileName'
+     *   display name: 'FilePath'
      */
-    readonly fileName: $PropType['string'] | undefined;
+    readonly filePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,6 +95,24 @@ export namespace PhotoFile {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsMetadataDenied'
+     */
+    readonly isMetadataDenied: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +155,7 @@ export interface PhotoFile extends $ObjectTypeDefinition {
     strictProps: PhotoFile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PhotoFile';
-    description: 'An individual image file discovered by fs/browse, representing the raw file on disk before metadata extraction.';
+    description: 'An individual image file discovered via fs/browse, representing the raw artifact before metadata extraction.';
     displayName: 'Photo File';
     icon: {
       type: 'blueprint';
@@ -143,20 +164,26 @@ export interface PhotoFile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      album: $ObjectMetadata.Link<PhotoAlbum, false>;
+      fallbackFlags: $ObjectMetadata.Link<FallbackDateFlag, true>;
       metadataRecords: $ObjectMetadata.Link<PhotoMetadata, true>;
-      orientTransforms: $ObjectMetadata.Link<OrientTransform, true>;
-      parentAlbum: $ObjectMetadata.Link<PhotoAlbum, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +211,15 @@ export interface PhotoFile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileExtension'
-       */
-      fileExtension: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'FileModifiedAt'
        */
       fileModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FileName'
+       *   display name: 'FilePath'
        */
-      fileName: $PropertyDef<'string', 'nullable', 'single'>;
+      filePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,6 +232,24 @@ export interface PhotoFile extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsMetadataDenied'
+       */
+      isMetadataDenied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

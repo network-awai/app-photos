@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace grantMetadataPermission {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capabilityName: {
-      displayName: 'CapabilityName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,17 +53,35 @@ export namespace grantMetadataPermission {
       nullable: false;
       type: 'timestamp';
     };
-    grantStatus: {
-      displayName: 'GrantStatus';
+    grantedTo: {
+      displayName: 'GrantedTo';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    revokedAt: {
-      displayName: 'RevokedAt';
+    isEgressPermitted: {
+      displayName: 'IsEgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scopePath: {
+      displayName: 'ScopePath';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,10 @@ export namespace grantMetadataPermission {
   };
 
   /**
-   * Grants or revokes image/metadata capability for an album, including the metadata-only-denied state.
+   * Grants image/metadata access to a principal for a scoped filesystem path, recording egress posture.
    */
   export interface Params {
-    readonly capabilityName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +115,15 @@ export namespace grantMetadataPermission {
 
     readonly grantedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly grantStatus: ActionParam.PrimitiveType<'string'>;
+    readonly grantedTo: ActionParam.PrimitiveType<'string'>;
 
-    readonly revokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isEgressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scopePath?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace grantMetadataPermission {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Grants or revokes image/metadata capability for an album, including the metadata-only-denied state.
+     * Grants image/metadata access to a principal for a scoped filesystem path, recording egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: grantMetadataPermission.Params,
@@ -124,28 +148,31 @@ export namespace grantMetadataPermission {
 }
 
 /**
- * Grants or revokes image/metadata capability for an album, including the metadata-only-denied state.
+ * Grants image/metadata access to a principal for a scoped filesystem path, recording egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} capabilityName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} grantedAt
- * @param {ActionParam.PrimitiveType<"string">} grantStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [revokedAt]
+ * @param {ActionParam.PrimitiveType<"string">} grantedTo
+ * @param {ActionParam.PrimitiveType<"boolean">} isEgressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [scopePath]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface grantMetadataPermission extends ActionDefinition<grantMetadataPermission.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'grantMetadataPermission';
-    description: 'Grants or revokes image/metadata capability for an album, including the metadata-only-denied state.';
+    description: 'Grants image/metadata access to a principal for a scoped filesystem path, recording egress posture.';
     displayName: 'Grant Metadata Permission';
     modifiedEntities: {
       PermissionGrant: {

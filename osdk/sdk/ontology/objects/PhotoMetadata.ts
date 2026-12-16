@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PhotoFile } from './PhotoFile.js';
+import type { OrientTransform } from './OrientTransform.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,20 +20,24 @@ export namespace PhotoMetadata {
   export type PropertyKeys =
     | 'cameraMake'
     | 'cameraModel'
+    | 'canonicalTargetId'
     | 'capturedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'focalLengthMm'
     | 'governanceStatus'
-    | 'isoSpeed'
+    | 'isFallbackDate'
+    | 'ontologyVerificationState'
+    | 'orientationDegrees'
+    | 'repositoryAnchorId'
     | 'timeSource'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourcePhoto: $SingleLinkAccessor<PhotoFile>;
+    readonly orientTransforms: OrientTransform.ObjectSet;
+    readonly sourceFile: $SingleLinkAccessor<PhotoFile>;
   }
 
   export interface Props {
@@ -48,6 +53,12 @@ export namespace PhotoMetadata {
      *   display name: 'CameraModel'
      */
     readonly cameraModel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +92,33 @@ export namespace PhotoMetadata {
     /**
      *   property status: active
      *
-     *   display name: 'FocalLengthMm'
-     */
-    readonly focalLengthMm: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsoSpeed'
+     *   display name: 'IsFallbackDate'
      */
-    readonly isoSpeed: $PropType['integer'] | undefined;
+    readonly isFallbackDate: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrientationDegrees'
+     */
+    readonly orientationDegrees: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +167,7 @@ export interface PhotoMetadata extends $ObjectTypeDefinition {
     strictProps: PhotoMetadata.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PhotoMetadata';
-    description: 'EXIF metadata extracted from a photo file via image/metadata, including capture time, camera info, and orientation.';
+    description: 'EXIF-derived metadata record extracted from a photo file, including capture time and orientation.';
     displayName: 'Photo Metadata';
     icon: {
       type: 'blueprint';
@@ -153,13 +176,14 @@ export interface PhotoMetadata extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourcePhoto: $ObjectMetadata.Link<PhotoFile, false>;
+      orientTransforms: $ObjectMetadata.Link<OrientTransform, true>;
+      sourceFile: $ObjectMetadata.Link<PhotoFile, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,6 +201,12 @@ export interface PhotoMetadata extends $ObjectTypeDefinition {
        *   display name: 'CameraModel'
        */
       cameraModel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +240,33 @@ export interface PhotoMetadata extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FocalLengthMm'
-       */
-      focalLengthMm: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsoSpeed'
+       *   display name: 'IsFallbackDate'
        */
-      isoSpeed: $PropertyDef<'integer', 'nullable', 'single'>;
+      isFallbackDate: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrientationDegrees'
+       */
+      orientationDegrees: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

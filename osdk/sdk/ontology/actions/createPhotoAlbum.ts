@@ -17,6 +17,12 @@ export namespace createPhotoAlbum {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,16 +53,28 @@ export namespace createPhotoAlbum {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isArchived: {
+      displayName: 'IsArchived';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    sourcePath: {
-      displayName: 'SourcePath';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    photoCount: {
+      displayName: 'PhotoCount';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -74,10 +92,12 @@ export namespace createPhotoAlbum {
   };
 
   /**
-   * Creates a new photo album from a browsed filesystem directory.
+   * Creates a new photo album with a given name, initializing it as empty and ready to receive photo files.
    */
   export interface Params {
     readonly albumName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -89,9 +109,13 @@ export namespace createPhotoAlbum {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isArchived: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly sourcePath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly photoCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace createPhotoAlbum {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new photo album from a browsed filesystem directory.
+     * Creates a new photo album with a given name, initializing it as empty and ready to receive photo files.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createPhotoAlbum.Params,
@@ -116,27 +140,30 @@ export namespace createPhotoAlbum {
 }
 
 /**
- * Creates a new photo album from a browsed filesystem directory.
+ * Creates a new photo album with a given name, initializing it as empty and ready to receive photo files.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} albumName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"string">} sourcePath
+ * @param {ActionParam.PrimitiveType<"boolean">} isArchived
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} photoCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createPhotoAlbum extends ActionDefinition<createPhotoAlbum.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createPhotoAlbum';
-    description: 'Creates a new photo album from a browsed filesystem directory.';
+    description: 'Creates a new photo album with a given name, initializing it as empty and ready to receive photo files.';
     displayName: 'Create Photo Album';
     modifiedEntities: {
       PhotoAlbum: {

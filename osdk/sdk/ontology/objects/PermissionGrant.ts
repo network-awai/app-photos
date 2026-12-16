@@ -17,29 +17,32 @@ import type {
 
 export namespace PermissionGrant {
   export type PropertyKeys =
-    | 'capabilityName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'grantedAt'
-    | 'grantStatus'
-    | 'revokedAt'
+    | 'grantedTo'
+    | 'isEgressPermitted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scopePath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentAlbum: $SingleLinkAccessor<PhotoAlbum>;
+    readonly coveredAlbums: PhotoAlbum.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapabilityName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capabilityName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace PermissionGrant {
     /**
      *   property status: active
      *
-     *   display name: 'GrantStatus'
+     *   display name: 'GrantedTo'
      */
-    readonly grantStatus: $PropType['string'] | undefined;
+    readonly grantedTo: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevokedAt'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly revokedAt: $PropType['timestamp'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScopePath'
+     */
+    readonly scopePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface PermissionGrant extends $ObjectTypeDefinition {
     strictProps: PermissionGrant.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PermissionGrant';
-    description: 'A record of a capability grant (fs/browse or image/metadata) for a given album, modeling the three-state permission model.';
+    description: 'A record of a metadata permission grant, tracking who was given access to image/metadata capabilities and under what scope.';
     displayName: 'Permission Grant';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface PermissionGrant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentAlbum: $ObjectMetadata.Link<PhotoAlbum, false>;
+      coveredAlbums: $ObjectMetadata.Link<PhotoAlbum, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,9 @@ export interface PermissionGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapabilityName'
+       *   display name: 'CanonicalTargetId'
        */
-      capabilityName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface PermissionGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantStatus'
+       *   display name: 'GrantedTo'
        */
-      grantStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      grantedTo: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevokedAt'
+       *   display name: 'IsEgressPermitted'
        */
-      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScopePath'
+       */
+      scopePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
