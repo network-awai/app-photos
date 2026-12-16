@@ -1,0 +1,15 @@
+/* Shashin tiles: a colour from the content hash stands in for the image (the
+   ontology stores no image bytes); white glyphs keep 4.5:1 on every colour. */
+.tile--h0 { background: #1e50a2; } .tile--h1 { background: #0b6e4f; } .tile--h2 { background: #8a3b12; } .tile--h3 { background: #6a2c91; }
+.tile--h4 { background: #8c1d40; } .tile--h5 { background: #24557a; } .tile--h6 { background: #5b5b14; } .tile--h7 { background: #3d4a5c; }
+.tile--empty { background: var(--awai-surface); border: 1px dashed var(--awai-border); cursor: default; }
+.tile__art { font-size: 2rem; transition: transform .2s; }
+.rot-90 { transform: rotate(90deg); } .rot-180 { transform: rotate(180deg); } .rot-270 { transform: rotate(270deg); }
+.viewer { display: grid; place-items: center; }
+.viewer .tile { inline-size: min(100%, 420px); cursor: default; }
+.viewer .tile__art { font-size: 5rem; }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.album-card { display: flex; flex-direction: column; gap: 6px; }
+.album-card .tile { inline-size: 100%; }
+.choice { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.choice legend { font-size: .875rem; font-weight: 500; margin-block-end: 4px; }
