@@ -1,7 +1,7 @@
-(ns app-photos.model-test
-  (:require [app-photos.model :as model]
-            [app-photos.page :as page]
-            [app-photos.source :as source]
+(ns app-shashin.model-test
+  (:require [app-shashin.model :as model]
+            [app-shashin.page :as page]
+            [app-shashin.source :as source]
             [kotoba.lang.text :as str]
             [kotoba.test :refer [deftest is testing]]
             [design-quality.audit :as dq]

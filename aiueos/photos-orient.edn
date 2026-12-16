@@ -1,6 +1,6 @@
-;; app-photos — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
+;; app-shashin — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
 ;; 判定コアは aiueos/photos_orient.cljk（EXIF 向き・capability 分割・撮影時刻）。
-;; 正本は src/app_photos/model.cljk。pure（:effects #{}）。
+;; 正本は src/app_shashin/model.cljk。pure（:effects #{}）。
 {:aiueos/component :app/photos-orient
  :aiueos/kind :app
  :aiueos/trust :untrusted

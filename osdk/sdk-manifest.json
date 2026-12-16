@@ -1,14 +1,14 @@
 {
-  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-photos-v1",
-  "ontologyApiName": "networkAwaiAppPhotos",
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-shashin-v1",
+  "ontologyApiName": "networkAwaiAppShashin",
   "ontologySha256": "280cad2ee0cfc8fb6e42cbafc7bef1fa798f50dfba4f7837ab365ae8dac5f887",
-  "ontologyMetadataSha256": "7a23db020d0c2ff37ba95da772a8f4b8c9ffe089c6908154bb69b36bdbcda54d",
-  "sdkTreeSha256": "acb1b5109dc3aa48efb9a01827c24c896955bdb833405a0102e378c755323c07",
+  "ontologyMetadataSha256": "725f4da2d911e22e1fcfc6b24f08bf95572262550cfe512f65336f66ea6700ec",
+  "sdkTreeSha256": "371a761b0cf798d7d9311c1feeef2f76787d3b42157af5e8f92067c98e237a03",
   "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "364db8af3a061457f28272ccd937478c2bfae63bf04966edbd515021f1b364ad"
+      "sha256": "62fb4c85ab74bdcb093d7fddbdcac55e67f52147771bf3af05e96c8e63e80cc4"
     },
     {
       "path": "sdk/index.ts",

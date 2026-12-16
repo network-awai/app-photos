@@ -2443,10 +2443,10 @@
     }
   },
   "ontology": {
-    "apiName": "networkAwaiAppPhotos",
+    "apiName": "networkAwaiAppShashin",
     "description": "Ontology for a photo album application that separates filesystem browsing from EXIF metadata extraction, models fallback date provenance, and governs permission grants and orient transforms.",
     "displayName": "Photos on Mokuroku",
-    "rid": "ri.ontology.main.ontology.network-awai-app-photos-v1"
+    "rid": "ri.ontology.main.ontology.network-awai-app-shashin-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {

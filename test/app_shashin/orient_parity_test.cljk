@@ -1,8 +1,8 @@
-(ns app-photos.orient-parity-test
+(ns app-shashin.orient-parity-test
   "aiueos/photos_orient.cljk（判定コア）と実物の model.cljk の parity。
   EXIF orientation・capability 分割・撮影時刻・commands が guest の判定と一致する。"
   (:require [clojure.test :refer [deftest is testing]]
-            [app-photos.model :as model]))
+            [app-shashin.model :as model]))
 
 (deftest orientation-matches-guest
   (testing "guest test-swap: EXIF orientation 5-8 は幅高さを入れ替える"

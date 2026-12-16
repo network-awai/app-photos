@@ -1,4 +1,4 @@
-; Pure Kotoba S-form Companion Ontology for network-awai/app-photos
+; Pure Kotoba S-form Companion Ontology for network-awai/app-shashin
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
@@ -8,127 +8,127 @@
   (:status :active-companion)
   (:verification-state :hypothesis)
   (:as-of "2026-12-16")
-  (:authority "network-awai/app-photos")
-  (:iri-base "https://itonami.cloud/ns/app-photos#")
+  (:authority "network-awai/app-shashin")
+  (:iri-base "https://itonami.cloud/ns/app-shashin#")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :app-photos/PhotoAlbum
+  (class :app-shashin/PhotoAlbum
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-photos/entityId)
-    (:required [:app-photos/entityId :app-photos/albumName :app-photos/isArchived :app-photos/photoCount])
+    (:primary-key :app-shashin/entityId)
+    (:required [:app-shashin/entityId :app-shashin/albumName :app-shashin/isArchived :app-shashin/photoCount])
     (:invariant "An album must contain at least zero photo files; archived albums reject new file additions.")
     (:meaning "Aggregate root governing the lifecycle of photo files within an album boundary."))
 
-  (class :app-photos/PhotoFile
+  (class :app-shashin/PhotoFile
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-photos/entityId)
-    (:required [:app-photos/entityId :app-photos/filePath :app-photos/fileSizeBytes :app-photos/fileModifiedAt :app-photos/isMetadataDenied])
+    (:primary-key :app-shashin/entityId)
+    (:required [:app-shashin/entityId :app-shashin/filePath :app-shashin/fileSizeBytes :app-shashin/fileModifiedAt :app-shashin/isMetadataDenied])
     (:invariant "timeSource must be exactly 'exif' or 'filesystem'; isFallbackDate is true if and only if timeSource equals 'filesystem'.")
     (:meaning "Tracks whether a date value originated from EXIF or filesystem fallback."))
 
-  (class :app-photos/PhotoMetadata
+  (class :app-shashin/PhotoMetadata
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-photos/entityId)
-    (:required [:app-photos/entityId :app-photos/capturedAt :app-photos/timeSource :app-photos/isFallbackDate :app-photos/orientationDegrees :app-photos/cameraMake :app-photos/cameraModel])
+    (:primary-key :app-shashin/entityId)
+    (:required [:app-shashin/entityId :app-shashin/capturedAt :app-shashin/timeSource :app-shashin/isFallbackDate :app-shashin/orientationDegrees :app-shashin/cameraMake :app-shashin/cameraModel])
     (:invariant "validationDigest must be a valid SHA-256 hex string; executionMode must be VALIDATE_ONLY or VALIDATE_AND_EXECUTE.")
     (:meaning "Immutable record of a WASM-computed orientation correction with validation binding."))
 
-  (class :app-photos/OrientTransform
+  (class :app-shashin/OrientTransform
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-photos/entityId)
-    (:required [:app-photos/entityId :app-photos/sourceOrientation :app-photos/targetOrientation :app-photos/appliedAt])
+    (:primary-key :app-shashin/entityId)
+    (:required [:app-shashin/entityId :app-shashin/sourceOrientation :app-shashin/targetOrientation :app-shashin/appliedAt])
     (:invariant "scopePath must be a non-empty absolute path; isEgressPermitted defaults to false per ADR-2608130100.")
     (:meaning "Defines the filesystem path boundary and egress posture of a metadata permission grant."))
 
-  (class :app-photos/PermissionGrant
+  (class :app-shashin/PermissionGrant
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-photos/entityId)
-    (:required [:app-photos/entityId :app-photos/grantedTo :app-photos/grantedAt :app-photos/isEgressPermitted :app-photos/scopePath])
+    (:primary-key :app-shashin/entityId)
+    (:required [:app-shashin/entityId :app-shashin/grantedTo :app-shashin/grantedAt :app-shashin/isEgressPermitted :app-shashin/scopePath])
     (:invariant "flaggedAt must be set before isFlagged can be true; reason must be a non-empty string when flagged.")
     (:meaning "UI-facing flag indicating a photo's date was derived from filesystem mtime."))
 
-  (class :app-photos/FallbackDateFlag
+  (class :app-shashin/FallbackDateFlag
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :app-photos/entityId)
-    (:required [:app-photos/entityId :app-photos/flaggedAt :app-photos/isFlagged :app-photos/reason])
+    (:primary-key :app-shashin/entityId)
+    (:required [:app-shashin/entityId :app-shashin/flaggedAt :app-shashin/isFlagged :app-shashin/reason])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
     (:meaning "A flag record marking that a photo's date was derived from filesystem modification time rather than EXIF capture time."))
 
-  (relation :app-photos/albumContainsPhotoFile
-    (:from :app-photos/PhotoAlbum)
-    (:to :app-photos/PhotoFile)
-    (:foreign-key :app-photos/entityId))
+  (relation :app-shashin/albumContainsPhotoFile
+    (:from :app-shashin/PhotoAlbum)
+    (:to :app-shashin/PhotoFile)
+    (:foreign-key :app-shashin/entityId))
 
-  (relation :app-photos/photoFileHasMetadata
-    (:from :app-photos/PhotoFile)
-    (:to :app-photos/PhotoMetadata)
-    (:foreign-key :app-photos/entityId))
+  (relation :app-shashin/photoFileHasMetadata
+    (:from :app-shashin/PhotoFile)
+    (:to :app-shashin/PhotoMetadata)
+    (:foreign-key :app-shashin/entityId))
 
-  (relation :app-photos/metadataHasOrientTransform
-    (:from :app-photos/PhotoMetadata)
-    (:to :app-photos/OrientTransform)
-    (:foreign-key :app-photos/entityId))
+  (relation :app-shashin/metadataHasOrientTransform
+    (:from :app-shashin/PhotoMetadata)
+    (:to :app-shashin/OrientTransform)
+    (:foreign-key :app-shashin/entityId))
 
-  (relation :app-photos/permissionGrantCoversAlbum
-    (:from :app-photos/PermissionGrant)
-    (:to :app-photos/PhotoAlbum)
-    (:foreign-key :app-photos/entityId))
+  (relation :app-shashin/permissionGrantCoversAlbum
+    (:from :app-shashin/PermissionGrant)
+    (:to :app-shashin/PhotoAlbum)
+    (:foreign-key :app-shashin/entityId))
 
-  (relation :app-photos/photoFileHasFallbackFlag
-    (:from :app-photos/PhotoFile)
-    (:to :app-photos/FallbackDateFlag)
-    (:foreign-key :app-photos/entityId))
+  (relation :app-shashin/photoFileHasFallbackFlag
+    (:from :app-shashin/PhotoFile)
+    (:to :app-shashin/FallbackDateFlag)
+    (:foreign-key :app-shashin/entityId))
 
-  (cross-relation :app-photos/appPhotosToRepositoryAnchor
-    (:from :app-photos/PhotoAlbum)
+  (cross-relation :app-shashin/appPhotosToRepositoryAnchor
+    (:from :app-shashin/PhotoAlbum)
     (:target-ontology "west-manifest.governance-core")
     (:to :gov/RepositoryAnchor)
-    (:foreign-key :app-photos/repositoryAnchorId))
+    (:foreign-key :app-shashin/repositoryAnchorId))
 
-  (cross-relation :app-photos/appPhotosToCanonicalParent
-    (:from :app-photos/PhotoAlbum)
+  (cross-relation :app-shashin/appPhotosToCanonicalParent
+    (:from :app-shashin/PhotoAlbum)
     (:target-ontology "itonami.oac.keisan.shushu")
     (:to :oac/SekaiShushuDomain)
-    (:foreign-key :app-photos/canonicalTargetId))
+    (:foreign-key :app-shashin/canonicalTargetId))
 
-  (action :app-photos/create-photo-album
-    (:target :app-photos/PhotoAlbum)
+  (action :app-shashin/create-photo-album
+    (:target :app-shashin/PhotoAlbum)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Creates a new photo album with a given name, initializing it as empty and ready to receive photo files."))
 
-  (action :app-photos/extract-photo-metadata
-    (:target :app-photos/PhotoMetadata)
+  (action :app-shashin/extract-photo-metadata
+    (:target :app-shashin/PhotoMetadata)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file."))
 
-  (action :app-photos/flag-fallback-date
-    (:target :app-photos/FallbackDateFlag)
+  (action :app-shashin/flag-fallback-date
+    (:target :app-shashin/FallbackDateFlag)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI."))
 
-  (action :app-photos/grant-metadata-permission
-    (:target :app-photos/PermissionGrant)
+  (action :app-shashin/grant-metadata-permission
+    (:target :app-shashin/PermissionGrant)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Grants image/metadata access to a principal for a scoped filesystem path, recording egress posture."))
 
-  (action :app-photos/apply-orient-transform
-    (:target :app-photos/OrientTransform)
+  (action :app-shashin/apply-orient-transform
+    (:target :app-shashin/OrientTransform)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "Executes the photos_orient WASM module to correct image orientation, recording the validation digest and execution mode."))
