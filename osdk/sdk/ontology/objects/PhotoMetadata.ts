@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhotoFile } from './PhotoFile.js';
-import type { OrientTransform } from './OrientTransform.js';
+import type { Photo } from './Photo.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,24 +19,21 @@ export namespace PhotoMetadata {
   export type PropertyKeys =
     | 'cameraMake'
     | 'cameraModel'
-    | 'canonicalTargetId'
     | 'capturedAt'
     | 'createdAt'
+    | 'dateSource'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
+    | 'exifOrientation'
     | 'governanceStatus'
-    | 'isFallbackDate'
-    | 'ontologyVerificationState'
-    | 'orientationDegrees'
-    | 'repositoryAnchorId'
-    | 'timeSource'
+    | 'hasLocation'
+    | 'metadataId'
+    | 'photoId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly orientTransforms: OrientTransform.ObjectSet;
-    readonly sourceFile: $SingleLinkAccessor<PhotoFile>;
+    readonly photo: $SingleLinkAccessor<Photo>;
   }
 
   export interface Props {
@@ -56,12 +52,6 @@ export namespace PhotoMetadata {
     /**
      *   property status: active
      *
-     *   display name: 'CanonicalTargetId'
-     */
-    readonly canonicalTargetId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CapturedAt'
      */
     readonly capturedAt: $PropType['timestamp'] | undefined;
@@ -74,15 +64,15 @@ export namespace PhotoMetadata {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'DateSource'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly dateSource: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -92,39 +82,33 @@ export namespace PhotoMetadata {
     /**
      *   property status: active
      *
+     *   display name: 'ExifOrientation'
+     */
+    readonly exifOrientation: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFallbackDate'
+     *   display name: 'HasLocation'
      */
-    readonly isFallbackDate: $PropType['boolean'] | undefined;
+    readonly hasLocation: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OntologyVerificationState'
+     *   display name: 'MetadataId'
      */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    readonly metadataId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrientationDegrees'
+     *   display name: 'PhotoId'
      */
-    readonly orientationDegrees: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RepositoryAnchorId'
-     */
-    readonly repositoryAnchorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TimeSource'
-     */
-    readonly timeSource: $PropType['string'] | undefined;
+    readonly photoId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -158,16 +142,16 @@ export interface PhotoMetadata extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PhotoMetadata';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'metadataId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PhotoMetadata.ObjectSet;
     props: PhotoMetadata.Props;
     linksType: PhotoMetadata.Links;
     strictProps: PhotoMetadata.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'metadataId';
     apiName: 'PhotoMetadata';
-    description: 'EXIF-derived metadata record extracted from a photo file, including capture time and orientation.';
+    description: 'EXIF-derived metadata of one photo, with where its capture date came from (EXIF, file time, fallback or the user).';
     displayName: 'Photo Metadata';
     icon: {
       type: 'blueprint';
@@ -182,11 +166,10 @@ export interface PhotoMetadata extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orientTransforms: $ObjectMetadata.Link<OrientTransform, true>;
-      sourceFile: $ObjectMetadata.Link<PhotoFile, false>;
+      photo: $ObjectMetadata.Link<Photo, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'metadataId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -204,12 +187,6 @@ export interface PhotoMetadata extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CanonicalTargetId'
-       */
-      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CapturedAt'
        */
       capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -222,15 +199,15 @@ export interface PhotoMetadata extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'DateSource'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      dateSource: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,39 +217,33 @@ export interface PhotoMetadata extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExifOrientation'
+       */
+      exifOrientation: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFallbackDate'
+       *   display name: 'HasLocation'
        */
-      isFallbackDate: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hasLocation: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OntologyVerificationState'
+       *   display name: 'MetadataId'
        */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      metadataId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrientationDegrees'
+       *   display name: 'PhotoId'
        */
-      orientationDegrees: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RepositoryAnchorId'
-       */
-      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TimeSource'
-       */
-      timeSource: $PropertyDef<'string', 'nullable', 'single'>;
+      photoId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -288,7 +259,7 @@ export interface PhotoMetadata extends $ObjectTypeDefinition {
     };
     rid: 'ri.PhotoMetadata';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'metadataId';
     type: 'object';
     visibility: undefined;
   };
@@ -298,7 +269,7 @@ export const PhotoMetadata = {
   type: 'object',
   apiName: 'PhotoMetadata',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'metadataId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PhotoMetadata',

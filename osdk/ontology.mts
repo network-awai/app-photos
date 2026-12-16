@@ -1,175 +1,81 @@
+// User ontology for network-awai/app-shashin (the Google Photos counterpart).
+// Describes user data only: photos and their metadata, albums, people (face
+// groups), shares, edits, favorites and trash. Repository-management types
+// live in repo-meta.mts.
+import { defineObject } from "@osdk/maker";
 import {
-  type InterfaceType,
+  extCanonicalParent,
+  extRepositoryAnchor,
+  governedProperties,
+  importAppObject,
+  interfaceMapping,
+} from "./governance.mts";
+import {
+  bool,
+  createAction,
+  deleteAction,
+  fkLink,
+  int,
+  long,
+  modifyAction,
+  optChoice,
+  optStr,
+  optTs,
+  reqBool,
+  reqChoice,
+  reqInt,
+  reqLong,
+  reqStr,
+  reqTs,
+  str,
+  ts,
   type ObjectType,
-  OntologyEntityTypeEnum,
-  defineCreateObjectAction,
-  defineLink,
-  defineObject,
-  importOntologyEntity,
-  importSharedPropertyType,
-} from "@osdk/maker";
+} from "./maker-helpers.mts";
+import { ACTORS, CONSENT_SCOPES } from "./consent.mts";
+import { DATE_SOURCES, EDIT_KINDS, MEDIA_KINDS, SHARE_GRANTEE_KINDS } from "./enums.mts";
 
-const str = () => ({ type: "string" as const });
-const int = () => ({ type: "integer" as const });
-const dbl = () => ({ type: "double" as const });
-const bool = () => ({ type: "boolean" as const });
-const ts = () => ({ type: "timestamp" as const });
+const consentParams = { consentReceiptId: optStr(), consentScope: optChoice(CONSENT_SCOPES), actor: optChoice(ACTORS) };
 
-const oneOf = (values: readonly string[]) => ({
-  type: "oneOf" as const,
-  oneOf: values.map((value) => ({
-    label: value,
-    value: { type: "string" as const, string: value },
-  })),
+// Cross-app references (by api name; the owning app keeps the full type).
+export const extHozonFile = importAppObject({
+  apiName: "hozon.File",
+  displayName: "Hozon File",
+  pluralDisplayName: "Hozon Files",
+  primaryKey: "fileId",
+});
+export const extRenrakusakiPerson = importAppObject({
+  apiName: "renrakusaki.Person",
+  displayName: "Renrakusaki Person",
+  pluralDisplayName: "Renrakusaki People",
+  primaryKey: "personId",
 });
 
-const reqStr = () => ({ customParameterType: "string" as const, required: true });
-const reqInt = () => ({ customParameterType: "integer" as const, required: true });
-const reqDbl = () => ({ customParameterType: "double" as const, required: true });
-const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
-const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const reqChoice = (values: readonly string[]) => ({
-  customParameterType: "string" as const,
-  required: true,
-  allowedValues: oneOf(values),
-});
-
-// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
-export const sptValidationDigest = importSharedPropertyType({
-  apiName: "validationDigest",
-  packageName: "gov",
-  typeHint: "string",
-});
-export const sptExecutionMode = importSharedPropertyType({
-  apiName: "executionMode",
-  packageName: "gov",
-  typeHint: "string",
-});
-export const sptEgressPermitted = importSharedPropertyType({
-  apiName: "egressPermitted",
-  packageName: "gov",
-  typeHint: "boolean",
-});
-export const sptGovernanceStatus = importSharedPropertyType({
-  apiName: "governanceStatus",
-  packageName: "gov",
-  typeHint: "string",
-});
-
-// Canonical InterfaceType imported from west-manifest.governance-core
-export const extDomainGovernedArtifact = {
-  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
-  apiName: "gov.DomainGovernedArtifact",
-  displayMetadata: {
-    displayName: "DomainGovernedArtifact",
-    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
-  },
-  status: { type: "active" as const },
-  extendsInterfaces: [],
-  links: [],
-  propertiesV2: {
-    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
-    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
-    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
-    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
-  },
-  propertiesV3: {
-    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
-    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
-    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
-    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
-  },
-} as const;
-importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
-
-// Canonical parent ObjectTypes imported for cross-ontology defineLink
-export const extRepositoryAnchor = {
-  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
-  apiName: "gov.RepositoryAnchor",
-  displayName: "Repository Anchor",
-  pluralDisplayName: "Repository Anchors",
-  primaryKeyPropertyApiName: "repoId",
-  titlePropertyApiName: "repoId",
-  properties: [
-    { apiName: "repoId", type: "string", displayName: "Repository ID" },
-    { apiName: "org", type: "string", displayName: "Owned Organization" },
-    { apiName: "verificationState", type: "string", displayName: "Verification State" },
-  ],
-} as const;
-importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
-
-export const extCanonicalParent = {
-  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
-  apiName: "oac.SekaiShushuDomain",
-  displayName: "Sekai Shushu Domain",
-  pluralDisplayName: "Sekai Shushu Domains",
-  primaryKeyPropertyApiName: "domainId",
-  titlePropertyApiName: "domainId",
-  properties: [
-    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
-    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
-  ],
-} as const;
-importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
-
-const interfaceMapping = [
-  {
-    implements: extDomainGovernedArtifact as unknown as InterfaceType,
-    propertyMapping: [
-      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
-    ],
-  },
-];
-
-export const objPhotoAlbum = defineObject({
-  apiName: "PhotoAlbum",
-  displayName: "Photo Album",
-  pluralDisplayName: "Photo Albums",
-  description: "A user-created album that groups photo files and their extracted metadata into a browsable collection.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objPhoto = defineObject({
+  apiName: "Photo",
+  displayName: "Photo",
+  pluralDisplayName: "Photos",
+  description: "A photo or video in the library. Its bytes are an Awai Drive (hozon) File; favorite and trash state live here.",
+  primaryKeyPropertyApiName: "photoId",
+  titlePropertyApiName: "fileName",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    albumName: str(),
-    isArchived: bool(),
-    photoCount: int(),
+    photoId: str(),
+    fileName: str(),
+    mimeType: str(),
+    mediaKind: str(),
+    widthPx: int(),
+    heightPx: int(),
+    sizeBytes: long(),
+    contentSha256: str(),
+    capturedAt: ts(),
+    hozonFileId: str(),
+    isFavorite: bool(),
+    favoritedAt: ts(),
+    lifecycleState: str(),
+    trashedAt: ts(),
     repositoryAnchorId: str(),
     canonicalTargetId: str(),
-    ontologyVerificationState: str(),
-    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
-    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
-    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
-    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPhotoFile = defineObject({
-  apiName: "PhotoFile",
-  displayName: "Photo File",
-  pluralDisplayName: "Photo Files",
-  description: "An individual image file discovered via fs/browse, representing the raw artifact before metadata extraction.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    filePath: str(),
-    fileSizeBytes: int(),
-    fileModifiedAt: ts(),
-    isMetadataDenied: bool(),
-    repositoryAnchorId: str(),
-    canonicalTargetId: str(),
-    ontologyVerificationState: str(),
-    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
-    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
-    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
-    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    ...governedProperties(),
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,359 +84,435 @@ export const objPhotoFile = defineObject({
 export const objPhotoMetadata = defineObject({
   apiName: "PhotoMetadata",
   displayName: "Photo Metadata",
-  pluralDisplayName: "Photo Metadatas",
-  description: "EXIF-derived metadata record extracted from a photo file, including capture time and orientation.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  pluralDisplayName: "Photo Metadata",
+  description: "EXIF-derived metadata of one photo, with where its capture date came from (EXIF, file time, fallback or the user).",
+  primaryKeyPropertyApiName: "metadataId",
+  titlePropertyApiName: "metadataId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    capturedAt: ts(),
-    timeSource: str(),
-    isFallbackDate: bool(),
-    orientationDegrees: int(),
+    metadataId: str(),
+    photoId: str(),
     cameraMake: str(),
     cameraModel: str(),
-    repositoryAnchorId: str(),
-    canonicalTargetId: str(),
-    ontologyVerificationState: str(),
-    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
-    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
-    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
-    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    capturedAt: ts(),
+    dateSource: str(),
+    hasLocation: bool(),
+    exifOrientation: int(),
+    ...governedProperties(),
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objOrientTransform = defineObject({
-  apiName: "OrientTransform",
-  displayName: "Orient Transform",
-  pluralDisplayName: "Orient Transforms",
-  description: "A computed orient correction record produced by the photos_orient WASM module, normalizing image orientation.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objAlbum = defineObject({
+  apiName: "Album",
+  displayName: "Album",
+  pluralDisplayName: "Albums",
+  description: "A named, ordered collection of photos chosen by the user.",
+  primaryKeyPropertyApiName: "albumId",
+  titlePropertyApiName: "title",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    sourceOrientation: int(),
-    targetOrientation: int(),
+    albumId: str(),
+    title: str(),
+    coverPhotoId: str(),
+    ...governedProperties(),
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAlbumItem = defineObject({
+  apiName: "AlbumItem",
+  displayName: "Album Item",
+  pluralDisplayName: "Album Items",
+  description: "One photo's place in one album.",
+  primaryKeyPropertyApiName: "albumItemId",
+  titlePropertyApiName: "albumItemId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    albumItemId: str(),
+    albumId: str(),
+    photoId: str(),
+    position: int(),
+    addedAt: ts(),
+    ...governedProperties(),
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFaceGroup = defineObject({
+  apiName: "FaceGroup",
+  displayName: "Person",
+  pluralDisplayName: "People",
+  description: "A group of faces the library recognises as one person, optionally linked to a renrakusaki contact.",
+  primaryKeyPropertyApiName: "faceGroupId",
+  titlePropertyApiName: "label",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    faceGroupId: str(),
+    label: str(),
+    renrakusakiPersonId: str(),
+    isHidden: bool(),
+    ...governedProperties(),
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFaceTag = defineObject({
+  apiName: "FaceTag",
+  displayName: "Face Tag",
+  pluralDisplayName: "Face Tags",
+  description: "One face of a person (face group) found in one photo.",
+  primaryKeyPropertyApiName: "faceTagId",
+  titlePropertyApiName: "faceTagId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    faceTagId: str(),
+    faceGroupId: str(),
+    photoId: str(),
+    confirmed: bool(),
+    ...governedProperties(),
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objShare = defineObject({
+  apiName: "Share",
+  displayName: "Share",
+  pluralDisplayName: "Shares",
+  description: "A photo or album shared with a renrakusaki contact or by link. Creating one is an external transmission gated by the KOTOBA-164 consent rule.",
+  primaryKeyPropertyApiName: "shareId",
+  titlePropertyApiName: "shareId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    shareId: str(),
+    photoId: str(),
+    albumId: str(),
+    granteeKind: str(),
+    granteePersonId: str(),
+    shareState: str(),
+    sharedAt: ts(),
+    revokedAt: ts(),
+    ...governedProperties(),
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objEdit = defineObject({
+  apiName: "Edit",
+  displayName: "Edit",
+  pluralDisplayName: "Edits",
+  description: "A non-destructive edit of a photo (orient, crop, filter or adjust) that can be reverted.",
+  primaryKeyPropertyApiName: "editId",
+  titlePropertyApiName: "editId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    editId: str(),
+    photoId: str(),
+    editKind: str(),
+    rotationDegrees: int(),
+    filterName: str(),
+    editState: str(),
     appliedAt: ts(),
-    repositoryAnchorId: str(),
-    canonicalTargetId: str(),
-    ontologyVerificationState: str(),
-    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
-    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
-    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
-    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    revertedAt: ts(),
+    ...governedProperties(),
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objPermissionGrant = defineObject({
-  apiName: "PermissionGrant",
-  displayName: "Permission Grant",
-  pluralDisplayName: "Permission Grants",
-  description: "A record of a metadata permission grant, tracking who was given access to image/metadata capabilities and under what scope.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    grantedTo: str(),
-    grantedAt: ts(),
-    isEgressPermitted: bool(),
-    scopePath: str(),
-    repositoryAnchorId: str(),
-    canonicalTargetId: str(),
-    ontologyVerificationState: str(),
-    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
-    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
-    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
-    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
+// ---- Links ---------------------------------------------------------------
 
-export const objFallbackDateFlag = defineObject({
-  apiName: "FallbackDateFlag",
-  displayName: "Fallback Date Flag",
-  pluralDisplayName: "Fallback Date Flags",
-  description: "A flag record marking that a photo's date was derived from filesystem modification time rather than EXIF capture time.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    flaggedAt: ts(),
-    isFlagged: bool(),
-    reason: str(),
-    repositoryAnchorId: str(),
-    canonicalTargetId: str(),
-    ontologyVerificationState: str(),
-    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
-    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
-    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
-    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
+export const linkPhotoStorage = fkLink({
+  apiName: "photoStoredInHozonFile",
+  one: extHozonFile,
+  oneSideName: "shashinPhotos",
+  many: objPhoto,
+  manySideName: "hozonFile",
+  foreignKey: "hozonFileId",
 });
-
-export const linkAlbumContainsPhotoFile = defineLink({
-  apiName: "albumContainsPhotoFile",
-  one: {
-    object: objPhotoAlbum,
-    metadata: {
-      apiName: "photoFiles",
-      displayName: "photoFiles",
-      pluralDisplayName: "photoFiles",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objPhotoFile,
-    metadata: {
-      apiName: "album",
-      displayName: "album",
-      pluralDisplayName: "album",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
+export const linkMetadataPhoto = fkLink({
+  apiName: "metadataOfPhoto",
+  one: objPhoto,
+  oneSideName: "metadata",
+  many: objPhotoMetadata,
+  manySideName: "photo",
+  foreignKey: "photoId",
 });
-
-export const linkPhotoFileHasMetadata = defineLink({
-  apiName: "photoFileHasMetadata",
-  one: {
-    object: objPhotoFile,
-    metadata: {
-      apiName: "metadataRecords",
-      displayName: "metadataRecords",
-      pluralDisplayName: "metadataRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objPhotoMetadata,
-    metadata: {
-      apiName: "sourceFile",
-      displayName: "sourceFile",
-      pluralDisplayName: "sourceFile",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
+export const linkAlbumItemAlbum = fkLink({
+  apiName: "albumItemInAlbum",
+  one: objAlbum,
+  oneSideName: "items",
+  many: objAlbumItem,
+  manySideName: "album",
+  foreignKey: "albumId",
 });
-
-export const linkMetadataHasOrientTransform = defineLink({
-  apiName: "metadataHasOrientTransform",
-  one: {
-    object: objPhotoMetadata,
-    metadata: {
-      apiName: "orientTransforms",
-      displayName: "orientTransforms",
-      pluralDisplayName: "orientTransforms",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objOrientTransform,
-    metadata: {
-      apiName: "sourceMetadata",
-      displayName: "sourceMetadata",
-      pluralDisplayName: "sourceMetadata",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
+export const linkAlbumItemPhoto = fkLink({
+  apiName: "albumItemShowsPhoto",
+  one: objPhoto,
+  oneSideName: "albumItems",
+  many: objAlbumItem,
+  manySideName: "photo",
+  foreignKey: "photoId",
 });
-
-export const linkPermissionGrantCoversAlbum = defineLink({
-  apiName: "permissionGrantCoversAlbum",
-  one: {
-    object: objPermissionGrant,
-    metadata: {
-      apiName: "coveredAlbums",
-      displayName: "coveredAlbums",
-      pluralDisplayName: "coveredAlbums",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objPhotoAlbum,
-    metadata: {
-      apiName: "grantingRecord",
-      displayName: "grantingRecord",
-      pluralDisplayName: "grantingRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
+export const linkAlbumCover = fkLink({
+  apiName: "albumCoverPhoto",
+  one: objPhoto,
+  oneSideName: "coverOfAlbums",
+  many: objAlbum,
+  manySideName: "coverPhoto",
+  foreignKey: "coverPhotoId",
 });
-
-export const linkPhotoFileHasFallbackFlag = defineLink({
-  apiName: "photoFileHasFallbackFlag",
-  one: {
-    object: objPhotoFile,
-    metadata: {
-      apiName: "fallbackFlags",
-      displayName: "fallbackFlags",
-      pluralDisplayName: "fallbackFlags",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objFallbackDateFlag,
-    metadata: {
-      apiName: "flaggedFile",
-      displayName: "flaggedFile",
-      pluralDisplayName: "flaggedFile",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
+export const linkFaceGroupPerson = fkLink({
+  apiName: "faceGroupIsPerson",
+  one: extRenrakusakiPerson,
+  oneSideName: "shashinFaceGroups",
+  many: objFaceGroup,
+  manySideName: "contact",
+  foreignKey: "renrakusakiPersonId",
 });
-
-export const linkToRepositoryAnchor = defineLink({
+export const linkFaceTagGroup = fkLink({
+  apiName: "faceTagOfGroup",
+  one: objFaceGroup,
+  oneSideName: "faceTags",
+  many: objFaceTag,
+  manySideName: "faceGroup",
+  foreignKey: "faceGroupId",
+});
+export const linkFaceTagPhoto = fkLink({
+  apiName: "faceTagInPhoto",
+  one: objPhoto,
+  oneSideName: "faceTags",
+  many: objFaceTag,
+  manySideName: "photo",
+  foreignKey: "photoId",
+});
+export const linkSharePhoto = fkLink({
+  apiName: "shareOfPhoto",
+  one: objPhoto,
+  oneSideName: "shares",
+  many: objShare,
+  manySideName: "photo",
+  foreignKey: "photoId",
+});
+export const linkShareAlbum = fkLink({
+  apiName: "shareOfAlbum",
+  one: objAlbum,
+  oneSideName: "shares",
+  many: objShare,
+  manySideName: "album",
+  foreignKey: "albumId",
+});
+export const linkShareGrantee = fkLink({
+  apiName: "shareWithPerson",
+  one: extRenrakusakiPerson,
+  oneSideName: "shashinSharesReceived",
+  many: objShare,
+  manySideName: "grantee",
+  foreignKey: "granteePersonId",
+});
+export const linkEditPhoto = fkLink({
+  apiName: "editOfPhoto",
+  one: objPhoto,
+  oneSideName: "edits",
+  many: objEdit,
+  manySideName: "photo",
+  foreignKey: "photoId",
+});
+export const linkToRepositoryAnchor = fkLink({
   apiName: "appPhotosToRepositoryAnchor",
-  one: {
-    object: extRepositoryAnchor as unknown as ObjectType,
-    metadata: {
-      apiName: "appPhotosGovernedRecords",
-      displayName: "appPhotosGovernedRecords",
-      pluralDisplayName: "appPhotosGovernedRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objPhotoAlbum,
-    metadata: {
-      apiName: "repositoryAnchor",
-      displayName: "repositoryAnchor",
-      pluralDisplayName: "repositoryAnchor",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "repositoryAnchorId",
+  one: extRepositoryAnchor as unknown as ObjectType,
+  oneSideName: "appPhotosGovernedRecords",
+  many: objPhoto,
+  manySideName: "repositoryAnchor",
+  foreignKey: "repositoryAnchorId",
 });
-
-export const linkToCanonicalParent = defineLink({
+export const linkToCanonicalParent = fkLink({
   apiName: "appPhotosToCanonicalParent",
-  one: {
-    object: extCanonicalParent as unknown as ObjectType,
-    metadata: {
-      apiName: "appPhotosDomainItems",
-      displayName: "appPhotosDomainItems",
-      pluralDisplayName: "appPhotosDomainItems",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objPhotoAlbum,
-    metadata: {
-      apiName: "canonicalDomain",
-      displayName: "canonicalDomain",
-      pluralDisplayName: "canonicalDomain",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "canonicalTargetId",
+  one: extCanonicalParent as unknown as ObjectType,
+  oneSideName: "appPhotosDomainItems",
+  many: objPhoto,
+  manySideName: "canonicalDomain",
+  foreignKey: "canonicalTargetId",
 });
 
-export const actionCreatePhotoAlbum = defineCreateObjectAction({
-  objectType: objPhotoAlbum,
-  apiName: "create-photo-album",
-  displayName: "Create Photo Album",
-  description: "Creates a new photo album with a given name, initializing it as empty and ready to receive photo files.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    albumName: reqStr(),
-    isArchived: reqBool(),
-    photoCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+// ---- Actions ---------------------------------------------------------------
+
+export const actionImportPhoto = createAction(objPhoto, {
+  apiName: "import-photo",
+  displayName: "Import Photo",
+  description: "Adds a photo or video whose bytes are already an Awai Drive (hozon) File.",
+  parameters: {
+    photoId: reqStr(),
+    fileName: reqStr(),
+    mimeType: reqStr(),
+    mediaKind: reqChoice(MEDIA_KINDS),
+    widthPx: reqInt(),
+    heightPx: reqInt(),
+    sizeBytes: reqLong(),
+    contentSha256: reqStr(),
+    capturedAt: reqTs(),
+    hozonFileId: reqStr(),
   },
 });
-
-export const actionExtractPhotoMetadata = defineCreateObjectAction({
-  objectType: objPhotoMetadata,
+export const actionFavoritePhoto = modifyAction(objPhoto, {
+  apiName: "favorite-photo",
+  displayName: "Add to Favorites",
+  description: "Marks an active photo as a favorite.",
+  parameters: { isFavorite: reqBool(), favoritedAt: optTs() },
+});
+export const actionUnfavoritePhoto = modifyAction(objPhoto, {
+  apiName: "unfavorite-photo",
+  displayName: "Remove from Favorites",
+  description: "Removes a photo from favorites.",
+  parameters: { isFavorite: reqBool() },
+});
+export const actionTrashPhoto = modifyAction(objPhoto, {
+  apiName: "trash-photo",
+  displayName: "Move Photo to Trash",
+  description: "Moves an active photo to the trash.",
+  parameters: { lifecycleState: reqChoice(["trashed"]), trashedAt: optTs() },
+});
+export const actionRestorePhoto = modifyAction(objPhoto, {
+  apiName: "restore-photo",
+  displayName: "Restore Photo",
+  description: "Restores a trashed photo.",
+  parameters: { lifecycleState: reqChoice(["active"]) },
+});
+export const actionDeletePhoto = deleteAction(objPhoto, {
+  apiName: "delete-photo",
+  displayName: "Delete Photo Forever",
+  description: "Permanently deletes a photo that is already in the trash and no longer in any album, share or face tag.",
+});
+export const actionExtractPhotoMetadata = createAction(objPhotoMetadata, {
   apiName: "extract-photo-metadata",
   displayName: "Extract Photo Metadata",
-  description: "Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
+  description: "Records the metadata read from a photo and where its capture date came from.",
+  parameters: {
+    metadataId: reqStr(),
+    photoId: reqStr(),
+    cameraMake: optStr(),
+    cameraModel: optStr(),
     capturedAt: reqTs(),
-    timeSource: reqStr(),
-    isFallbackDate: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+    dateSource: reqChoice(DATE_SOURCES),
+    hasLocation: reqBool(),
+    exifOrientation: reqInt(),
   },
 });
-
-export const actionFlagFallbackDate = defineCreateObjectAction({
-  objectType: objFallbackDateFlag,
+export const actionFlagFallbackDate = modifyAction(objPhotoMetadata, {
   apiName: "flag-fallback-date",
   displayName: "Flag Fallback Date",
-  description: "Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    flaggedAt: reqTs(),
-    isFlagged: reqBool(),
-    reason: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
+  description: "Marks a capture date as a fallback because the EXIF date was missing or invalid.",
+  parameters: { dateSource: reqChoice(["fallback"]), capturedAt: reqTs() },
 });
-
-export const actionGrantMetadataPermission = defineCreateObjectAction({
-  objectType: objPermissionGrant,
-  apiName: "grant-metadata-permission",
-  displayName: "Grant Metadata Permission",
-  description: "Grants image/metadata access to a principal for a scoped filesystem path, recording egress posture.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    grantedTo: reqStr(),
-    grantedAt: reqTs(),
-    isEgressPermitted: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
+export const actionCorrectCaptureDate = modifyAction(objPhotoMetadata, {
+  apiName: "correct-capture-date",
+  displayName: "Edit Date and Time",
+  description: "The user sets the capture date of a photo; the date source becomes user.",
+  parameters: { dateSource: reqChoice(["user"]), capturedAt: reqTs() },
 });
-
-export const actionApplyOrientTransform = defineCreateObjectAction({
-  objectType: objOrientTransform,
-  apiName: "apply-orient-transform",
-  displayName: "Apply Orient Transform",
-  description: "Executes the photos_orient WASM module to correct image orientation, recording the validation digest and execution mode.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sourceOrientation: reqInt(),
-    targetOrientation: reqInt(),
+export const actionCreateAlbum = createAction(objAlbum, {
+  apiName: "create-album",
+  displayName: "Create Album",
+  description: "Creates an empty album.",
+  parameters: { albumId: reqStr(), title: reqStr() },
+});
+export const actionRenameAlbum = modifyAction(objAlbum, {
+  apiName: "rename-album",
+  displayName: "Rename Album",
+  description: "Changes an album's title.",
+  parameters: { title: reqStr() },
+});
+export const actionSetAlbumCover = modifyAction(objAlbum, {
+  apiName: "set-album-cover",
+  displayName: "Set Album Cover",
+  description: "Uses a photo that is in the album as its cover.",
+  parameters: { coverPhotoId: reqStr() },
+});
+export const actionDeleteAlbum = deleteAction(objAlbum, {
+  apiName: "delete-album",
+  displayName: "Delete Album",
+  description: "Deletes an album that has no items and no active shares. Photos are not deleted.",
+});
+export const actionAddPhotoToAlbum = createAction(objAlbumItem, {
+  apiName: "add-photo-to-album",
+  displayName: "Add Photo to Album",
+  description: "Adds an active photo to an album at a position; a photo appears at most once per album.",
+  parameters: { albumItemId: reqStr(), albumId: reqStr(), photoId: reqStr(), position: reqInt(), addedAt: reqTs() },
+});
+export const actionRemovePhotoFromAlbum = deleteAction(objAlbumItem, {
+  apiName: "remove-photo-from-album",
+  displayName: "Remove Photo from Album",
+  description: "Takes a photo out of an album without deleting it.",
+});
+export const actionCreateFaceGroup = createAction(objFaceGroup, {
+  apiName: "create-face-group",
+  displayName: "Create Person",
+  description: "Creates a face group for a person recognised in the library.",
+  parameters: { faceGroupId: reqStr(), label: reqStr() },
+});
+export const actionLinkFaceGroupToPerson = modifyAction(objFaceGroup, {
+  apiName: "link-face-group-to-person",
+  displayName: "Link Person to Contact",
+  description: "Links a face group to a renrakusaki Person.",
+  parameters: { renrakusakiPersonId: reqStr() },
+});
+export const actionHideFaceGroup = modifyAction(objFaceGroup, {
+  apiName: "hide-face-group",
+  displayName: "Hide or Show Person",
+  description: "Hides a person from the People view, or shows them again.",
+  parameters: { isHidden: reqBool() },
+});
+export const actionTagFace = createAction(objFaceTag, {
+  apiName: "tag-face",
+  displayName: "Tag Face",
+  description: "Records that a person's face appears in an active photo.",
+  parameters: { faceTagId: reqStr(), faceGroupId: reqStr(), photoId: reqStr(), confirmed: reqBool() },
+});
+export const actionUntagFace = deleteAction(objFaceTag, {
+  apiName: "untag-face",
+  displayName: "Remove Face Tag",
+  description: "Removes a face tag that was wrong.",
+});
+export const actionSharePhoto = createAction(objShare, {
+  apiName: "share-photo",
+  displayName: "Share Photo",
+  description: "Shares an active photo with a renrakusaki contact or by link. Requires a consent receipt (KOTOBA-164).",
+  parameters: { shareId: reqStr(), photoId: reqStr(), granteeKind: reqChoice(SHARE_GRANTEE_KINDS), granteePersonId: optStr(), sharedAt: reqTs(), ...consentParams },
+});
+export const actionShareAlbum = createAction(objShare, {
+  apiName: "share-album",
+  displayName: "Share Album",
+  description: "Shares an album with a renrakusaki contact or by link. Requires a consent receipt (KOTOBA-164).",
+  parameters: { shareId: reqStr(), albumId: reqStr(), granteeKind: reqChoice(SHARE_GRANTEE_KINDS), granteePersonId: optStr(), sharedAt: reqTs(), ...consentParams },
+});
+export const actionRevokeShare = modifyAction(objShare, {
+  apiName: "revoke-share",
+  displayName: "Stop Sharing",
+  description: "Revokes an active share.",
+  parameters: { shareState: reqChoice(["revoked"]), revokedAt: optTs() },
+});
+export const actionApplyEdit = createAction(objEdit, {
+  apiName: "apply-edit",
+  displayName: "Apply Edit",
+  description: "Applies a non-destructive edit to an active photo. An orient edit rotates by 90, 180 or 270 degrees.",
+  parameters: {
+    editId: reqStr(),
+    photoId: reqStr(),
+    editKind: reqChoice(EDIT_KINDS),
+    rotationDegrees: reqInt(),
+    filterName: optStr(),
     appliedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
   },
+});
+export const actionRevertEdit = modifyAction(objEdit, {
+  apiName: "revert-edit",
+  displayName: "Revert Edit",
+  description: "Reverts an applied edit.",
+  parameters: { editState: reqChoice(["reverted"]), revertedAt: optTs() },
 });

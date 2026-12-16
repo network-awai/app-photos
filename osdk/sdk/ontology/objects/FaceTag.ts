@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhotoFile } from './PhotoFile.js';
+import type { FaceGroup } from './FaceGroup.js';
+import type { Photo } from './Photo.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +16,31 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FallbackDateFlag {
+export namespace FaceTag {
   export type PropertyKeys =
-    | 'canonicalTargetId'
+    | 'confirmed'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'flaggedAt'
+    | 'faceGroupId'
+    | 'faceTagId'
     | 'governanceStatus'
-    | 'isFlagged'
-    | 'ontologyVerificationState'
-    | 'reason'
-    | 'repositoryAnchorId'
+    | 'photoId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly flaggedFile: $SingleLinkAccessor<PhotoFile>;
+    readonly faceGroup: $SingleLinkAccessor<FaceGroup>;
+    readonly photo: $SingleLinkAccessor<Photo>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CanonicalTargetId'
+     *   display name: 'Confirmed'
      */
-    readonly canonicalTargetId: $PropType['string'] | undefined;
+    readonly confirmed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -57,21 +56,21 @@ export namespace FallbackDateFlag {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FlaggedAt'
+     *   display name: 'FaceGroupId'
      */
-    readonly flaggedAt: $PropType['timestamp'] | undefined;
+    readonly faceGroupId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FaceTagId'
+     */
+    readonly faceTagId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +80,9 @@ export namespace FallbackDateFlag {
     /**
      *   property status: active
      *
-     *   display name: 'IsFlagged'
+     *   display name: 'PhotoId'
      */
-    readonly isFlagged: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OntologyVerificationState'
-     */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Reason'
-     */
-    readonly reason: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RepositoryAnchorId'
-     */
-    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    readonly photoId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +98,35 @@ export namespace FallbackDateFlag {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FallbackDateFlag, FallbackDateFlag.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<FaceTag, FaceTag.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FallbackDateFlag.Props = keyof FallbackDateFlag.Props,
-  > = $Osdk.Instance<FallbackDateFlag, OPTIONS, K>;
+    K extends keyof FaceTag.Props = keyof FaceTag.Props,
+  > = $Osdk.Instance<FaceTag, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FallbackDateFlag.Props = keyof FallbackDateFlag.Props,
+    K extends keyof FaceTag.Props = keyof FaceTag.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FallbackDateFlag extends $ObjectTypeDefinition {
+export interface FaceTag extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FallbackDateFlag';
-  primaryKeyApiName: 'entityId';
+  apiName: 'FaceTag';
+  primaryKeyApiName: 'faceTagId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FallbackDateFlag.ObjectSet;
-    props: FallbackDateFlag.Props;
-    linksType: FallbackDateFlag.Links;
-    strictProps: FallbackDateFlag.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FallbackDateFlag';
-    description: "A flag record marking that a photo's date was derived from filesystem modification time rather than EXIF capture time.";
-    displayName: 'Fallback Date Flag';
+    objectSet: FaceTag.ObjectSet;
+    props: FaceTag.Props;
+    linksType: FaceTag.Links;
+    strictProps: FaceTag.StrictProps;
+    requiredProps: 'faceTagId';
+    apiName: 'FaceTag';
+    description: 'One face of a person (face group) found in one photo.';
+    displayName: 'Face Tag';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,18 +140,19 @@ export interface FallbackDateFlag extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      flaggedFile: $ObjectMetadata.Link<PhotoFile, false>;
+      faceGroup: $ObjectMetadata.Link<FaceGroup, false>;
+      photo: $ObjectMetadata.Link<Photo, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'faceTagId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CanonicalTargetId'
+       *   display name: 'Confirmed'
        */
-      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      confirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,21 +168,21 @@ export interface FallbackDateFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FlaggedAt'
+       *   display name: 'FaceGroupId'
        */
-      flaggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      faceGroupId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FaceTagId'
+       */
+      faceTagId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +192,9 @@ export interface FallbackDateFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFlagged'
+       *   display name: 'PhotoId'
        */
-      isFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OntologyVerificationState'
-       */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Reason'
-       */
-      reason: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RepositoryAnchorId'
-       */
-      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      photoId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +208,21 @@ export interface FallbackDateFlag extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FallbackDateFlag';
+    rid: 'ri.FaceTag';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'faceTagId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FallbackDateFlag = {
+export const FaceTag = {
   type: 'object',
-  apiName: 'FallbackDateFlag',
+  apiName: 'FaceTag',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'faceTagId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FallbackDateFlag',
+    rid: 'ri.FaceTag',
   },
-} satisfies FallbackDateFlag & { internalDoNotUseMetadata: { rid: string } } as FallbackDateFlag;
+} satisfies FaceTag & { internalDoNotUseMetadata: { rid: string } } as FaceTag;

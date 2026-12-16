@@ -23,86 +23,38 @@ export namespace extractPhotoMetadata {
       nullable: true;
       type: 'string';
     };
-    canonicalTargetId: {
-      displayName: 'CanonicalTargetId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     capturedAt: {
       displayName: 'CapturedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    createdAt: {
-      displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    egressPermitted: {
-      displayName: 'EgressPermitted';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
+    dateSource: {
+      displayName: 'DateSource';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    exifOrientation: {
+      displayName: 'ExifOrientation';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    governanceStatus: {
-      displayName: 'GovernanceStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isFallbackDate: {
-      displayName: 'IsFallbackDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    ontologyVerificationState: {
-      displayName: 'OntologyVerificationState';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    orientationDegrees: {
-      displayName: 'OrientationDegrees';
-      multiplicity: false;
-      nullable: true;
       type: 'integer';
     };
-    repositoryAnchorId: {
-      displayName: 'RepositoryAnchorId';
+    hasLocation: {
+      displayName: 'HasLocation';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
+      nullable: false;
+      type: 'boolean';
     };
-    timeSource: {
-      displayName: 'TimeSource';
+    metadataId: {
+      displayName: 'MetadataId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    updatedAt: {
-      displayName: 'UpdatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    validationDigest: {
-      displayName: 'ValidationDigest';
+    photoId: {
+      displayName: 'PhotoId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -110,46 +62,30 @@ export namespace extractPhotoMetadata {
   };
 
   /**
-   * Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file.
+   * Records the metadata read from a photo and where its capture date came from.
    */
   export interface Params {
     readonly cameraMake?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly cameraModel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly dateSource: ActionParam.PrimitiveType<'string'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly exifOrientation: ActionParam.PrimitiveType<'integer'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly hasLocation: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly metadataId: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly isFallbackDate: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly orientationDegrees?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly timeSource: ActionParam.PrimitiveType<'string'>;
-
-    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+    readonly photoId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file.
+     * Records the metadata read from a photo and where its capture date came from.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: extractPhotoMetadata.Params,
@@ -164,7 +100,7 @@ export namespace extractPhotoMetadata {
 }
 
 /**
- * Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file.
+ * Records the metadata read from a photo and where its capture date came from.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -172,25 +108,17 @@ export namespace extractPhotoMetadata {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} [cameraMake]
  * @param {ActionParam.PrimitiveType<"string">} [cameraModel]
- * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
- * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isFallbackDate
- * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
- * @param {ActionParam.PrimitiveType<"integer">} [orientationDegrees]
- * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
- * @param {ActionParam.PrimitiveType<"string">} timeSource
- * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} dateSource
+ * @param {ActionParam.PrimitiveType<"integer">} exifOrientation
+ * @param {ActionParam.PrimitiveType<"boolean">} hasLocation
+ * @param {ActionParam.PrimitiveType<"string">} metadataId
+ * @param {ActionParam.PrimitiveType<"string">} photoId
  */
 export interface extractPhotoMetadata extends ActionDefinition<extractPhotoMetadata.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'extractPhotoMetadata';
-    description: 'Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file.';
+    description: 'Records the metadata read from a photo and where its capture date came from.';
     displayName: 'Extract Photo Metadata';
     modifiedEntities: {
       PhotoMetadata: {

@@ -1,9 +1,29 @@
 export {
-  applyOrientTransform,
-  createPhotoAlbum,
+  addPhotoToAlbum,
+  applyEdit,
+  correctCaptureDate,
+  createAlbum,
+  createFaceGroup,
+  deleteAlbum,
+  deletePhoto,
   extractPhotoMetadata,
+  favoritePhoto,
   flagFallbackDate,
-  grantMetadataPermission,
+  hideFaceGroup,
+  importPhoto,
+  linkFaceGroupToPerson,
+  removePhotoFromAlbum,
+  renameAlbum,
+  restorePhoto,
+  revertEdit,
+  revokeShare,
+  setAlbumCover,
+  shareAlbum,
+  sharePhoto,
+  tagFace,
+  trashPhoto,
+  unfavoritePhoto,
+  untagFace,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -11,17 +31,28 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  FallbackDateFlag,
+  Album,
+  AlbumItem,
+  Edit,
+  FaceGroup,
+  FaceTag,
   RepositoryAnchor,
+  File,
   SekaiShushuDomain,
-  OrientTransform,
-  PermissionGrant,
-  PhotoAlbum,
-  PhotoFile,
+  Photo,
   PhotoMetadata,
+  Person,
+  Share,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
-export {} from './ontology/queries.js';
+export {
+  albumContents,
+  favoritePhotos,
+  photosByDateRange,
+  photosOfContact,
+  photosOfPerson,
+  trashedPhotos,
+} from './ontology/queries.js';
 export * as $Queries from './ontology/queries.js';
 export { $osdkMetadata } from './OntologyMetadata.js';
 export { $branch, $ontologyRid } from './OntologyMetadata.js';

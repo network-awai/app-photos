@@ -7,125 +7,46 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
+import type { PhotoMetadata } from '../objects/PhotoMetadata.js';
 
 export namespace flagFallbackDate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    canonicalTargetId: {
-      displayName: 'CanonicalTargetId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    createdAt: {
-      displayName: 'CreatedAt';
+    capturedAt: {
+      displayName: 'CapturedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    egressPermitted: {
-      displayName: 'EgressPermitted';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
+    dateSource: {
+      displayName: 'DateSource';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    objectToModifyParameter: {
+      displayName: 'Modify object';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    flaggedAt: {
-      displayName: 'FlaggedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    governanceStatus: {
-      displayName: 'GovernanceStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isFlagged: {
-      displayName: 'IsFlagged';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    ontologyVerificationState: {
-      displayName: 'OntologyVerificationState';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    reason: {
-      displayName: 'Reason';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    repositoryAnchorId: {
-      displayName: 'RepositoryAnchorId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    updatedAt: {
-      displayName: 'UpdatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    validationDigest: {
-      displayName: 'ValidationDigest';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      type: ActionMetadata.DataType.Object<PhotoMetadata>;
     };
   };
 
   /**
-   * Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI.
+   * Marks a capture date as a fallback because the EXIF date was missing or invalid.
    */
   export interface Params {
-    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly dateSource: ActionParam.PrimitiveType<'string'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly flaggedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly isFlagged: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly reason: ActionParam.PrimitiveType<'string'>;
-
-    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+    readonly objectToModifyParameter: ActionParam.ObjectType<PhotoMetadata>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI.
+     * Marks a capture date as a fallback because the EXIF date was missing or invalid.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagFallbackDate.Params,
@@ -140,35 +61,20 @@ export namespace flagFallbackDate {
 }
 
 /**
- * Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI.
- *
- * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
- * can change the behavior of the applied action. If prefills are configured, null prevents them
- * from being applied. If a parameter modifies an object's property, null will clear the data from
- * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
- * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} flaggedAt
- * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isFlagged
- * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
- * @param {ActionParam.PrimitiveType<"string">} reason
- * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * Marks a capture date as a fallback because the EXIF date was missing or invalid.
+ * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
+ * @param {ActionParam.PrimitiveType<"string">} dateSource
+ * @param {ActionParam.ObjectType<PhotoMetadata>} objectToModifyParameter
  */
 export interface flagFallbackDate extends ActionDefinition<flagFallbackDate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagFallbackDate';
-    description: 'Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI.';
+    description: 'Marks a capture date as a fallback because the EXIF date was missing or invalid.';
     displayName: 'Flag Fallback Date';
     modifiedEntities: {
-      FallbackDateFlag: {
-        created: true;
-        modified: false;
+      PhotoMetadata: {
+        created: false;
+        modified: true;
       };
     };
     parameters: flagFallbackDate.ParamsDefinition;

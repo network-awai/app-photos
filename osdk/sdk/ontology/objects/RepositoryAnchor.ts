@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhotoAlbum } from './PhotoAlbum.js';
+import type { Photo } from './Photo.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,7 +19,7 @@ export namespace RepositoryAnchor {
   export type PropertyKeys = 'org' | 'repoId' | 'verificationState';
 
   export interface Links {
-    readonly appPhotosGovernedRecords: PhotoAlbum.ObjectSet;
+    readonly appPhotosGovernedRecords: Photo.ObjectSet;
   }
 
   export interface Props {
@@ -82,7 +82,7 @@ export interface RepositoryAnchor extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      appPhotosGovernedRecords: $ObjectMetadata.Link<PhotoAlbum, true>;
+      appPhotosGovernedRecords: $ObjectMetadata.Link<Photo, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'repoId';

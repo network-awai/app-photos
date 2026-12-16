@@ -1,10 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhotoFile } from './PhotoFile.js';
-import type { PermissionGrant } from './PermissionGrant.js';
-import type { RepositoryAnchor } from './RepositoryAnchor.js';
-import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
+import type { AlbumItem } from './AlbumItem.js';
+import type { Photo } from './Photo.js';
+import type { Share } from './Share.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,42 +17,37 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhotoAlbum {
+export namespace Album {
   export type PropertyKeys =
-    | 'albumName'
-    | 'canonicalTargetId'
+    | 'albumId'
+    | 'coverPhotoId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isArchived'
-    | 'ontologyVerificationState'
-    | 'photoCount'
-    | 'repositoryAnchorId'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
-    readonly grantingRecord: $SingleLinkAccessor<PermissionGrant>;
-    readonly photoFiles: PhotoFile.ObjectSet;
-    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly coverPhoto: $SingleLinkAccessor<Photo>;
+    readonly items: AlbumItem.ObjectSet;
+    readonly shares: Share.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AlbumName'
+     *   display name: 'AlbumId'
      */
-    readonly albumName: $PropType['string'] | undefined;
+    readonly albumId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'CanonicalTargetId'
+     *   display name: 'CoverPhotoId'
      */
-    readonly canonicalTargetId: $PropType['string'] | undefined;
+    readonly coverPhotoId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,12 +63,6 @@ export namespace PhotoAlbum {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -87,27 +75,9 @@ export namespace PhotoAlbum {
     /**
      *   property status: active
      *
-     *   display name: 'IsArchived'
+     *   display name: 'Title'
      */
-    readonly isArchived: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OntologyVerificationState'
-     */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PhotoCount'
-     */
-    readonly photoCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RepositoryAnchorId'
-     */
-    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,35 +93,35 @@ export namespace PhotoAlbum {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhotoAlbum, PhotoAlbum.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Album, Album.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhotoAlbum.Props = keyof PhotoAlbum.Props,
-  > = $Osdk.Instance<PhotoAlbum, OPTIONS, K>;
+    K extends keyof Album.Props = keyof Album.Props,
+  > = $Osdk.Instance<Album, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhotoAlbum.Props = keyof PhotoAlbum.Props,
+    K extends keyof Album.Props = keyof Album.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhotoAlbum extends $ObjectTypeDefinition {
+export interface Album extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhotoAlbum';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Album';
+  primaryKeyApiName: 'albumId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhotoAlbum.ObjectSet;
-    props: PhotoAlbum.Props;
-    linksType: PhotoAlbum.Links;
-    strictProps: PhotoAlbum.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PhotoAlbum';
-    description: 'A user-created album that groups photo files and their extracted metadata into a browsable collection.';
-    displayName: 'Photo Album';
+    objectSet: Album.ObjectSet;
+    props: Album.Props;
+    linksType: Album.Links;
+    strictProps: Album.StrictProps;
+    requiredProps: 'albumId';
+    apiName: 'Album';
+    description: 'A named, ordered collection of photos chosen by the user.';
+    displayName: 'Album';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -165,27 +135,26 @@ export interface PhotoAlbum extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
-      grantingRecord: $ObjectMetadata.Link<PermissionGrant, false>;
-      photoFiles: $ObjectMetadata.Link<PhotoFile, true>;
-      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      coverPhoto: $ObjectMetadata.Link<Photo, false>;
+      items: $ObjectMetadata.Link<AlbumItem, true>;
+      shares: $ObjectMetadata.Link<Share, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'albumId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AlbumName'
+       *   display name: 'AlbumId'
        */
-      albumName: $PropertyDef<'string', 'nullable', 'single'>;
+      albumId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CanonicalTargetId'
+       *   display name: 'CoverPhotoId'
        */
-      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      coverPhotoId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,12 +170,6 @@ export interface PhotoAlbum extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -219,27 +182,9 @@ export interface PhotoAlbum extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsArchived'
+       *   display name: 'Title'
        */
-      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OntologyVerificationState'
-       */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PhotoCount'
-       */
-      photoCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RepositoryAnchorId'
-       */
-      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,21 +198,21 @@ export interface PhotoAlbum extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PhotoAlbum';
+    rid: 'ri.Album';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'title';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhotoAlbum = {
+export const Album = {
   type: 'object',
-  apiName: 'PhotoAlbum',
+  apiName: 'Album',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'albumId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhotoAlbum',
+    rid: 'ri.Album',
   },
-} satisfies PhotoAlbum & { internalDoNotUseMetadata: { rid: string } } as PhotoAlbum;
+} satisfies Album & { internalDoNotUseMetadata: { rid: string } } as Album;
