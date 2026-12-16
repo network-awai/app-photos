@@ -1,0 +1,151 @@
+{
+ "app": "network.awai.shashin",
+ "steps": [
+  {
+   "launch": "main"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "photos-empty"
+  },
+  {
+   "tap": {
+    "label": "ライブラリ",
+    "role": "nav"
+   }
+  },
+  {
+   "tap": {
+    "text": "サンプルを入れる"
+   }
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "tap": {
+    "label": "写真",
+    "role": "nav"
+   }
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "photos-by-day"
+  },
+  {
+   "tap": {
+    "text": "pho-beach"
+   }
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "shot": "photo-view"
+  },
+  {
+   "tap": {
+    "label": "右に回転"
+   }
+  },
+  {
+   "wait": 800
+  },
+  {
+   "shot": "photo-rotated"
+  },
+  {
+   "tap": {
+    "label": "共有"
+   }
+  },
+  {
+   "tap": {
+    "text": "リンクを知っている人"
+   }
+  },
+  {
+   "tap": {
+    "label": "次へ"
+   }
+  },
+  {
+   "shot": "share-consent"
+  },
+  {
+   "tap": {
+    "label": "やめる"
+   }
+  },
+  {
+   "back": true
+  },
+  {
+   "tap": {
+    "label": "アルバム",
+    "role": "nav"
+   }
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "shot": "albums"
+  },
+  {
+   "tap": {
+    "text": "Summer"
+   }
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "shot": "album"
+  },
+  {
+   "back": true
+  },
+  {
+   "tap": {
+    "label": "人物",
+    "role": "nav"
+   }
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "shot": "people"
+  },
+  {
+   "tap": {
+    "label": "ライブラリ",
+    "role": "nav"
+   }
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "shot": "library"
+  },
+  {
+   "launch": "network.awai.intent.action.OPEN_OBJECT",
+   "extras": {
+    "objectType": "File",
+    "primaryKey": "file-pho-beach"
+   }
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "opened-from-drive"
+  }
+ ]
+}
