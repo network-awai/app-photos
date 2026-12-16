@@ -1,12 +1,72 @@
 {
   "actionTypes": {
-    "apply-orient-transform": {
-      "apiName": "apply-orient-transform",
-      "description": "Executes the photos_orient WASM module to correct image orientation, recording the validation digest and execution mode.",
-      "displayName": "Apply Orient Transform",
+    "add-photo-to-album": {
+      "apiName": "add-photo-to-album",
+      "description": "Adds an active photo to an album at a position; a photo appears at most once per album.",
+      "displayName": "Add Photo to Album",
       "operations": [
         {
-          "objectTypeApiName": "OrientTransform",
+          "objectTypeApiName": "AlbumItem",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "addedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AddedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "albumId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AlbumId",
+          "required": true,
+          "typeClasses": []
+        },
+        "albumItemId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AlbumItemId",
+          "required": true,
+          "typeClasses": []
+        },
+        "photoId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhotoId",
+          "required": true,
+          "typeClasses": []
+        },
+        "position": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Position",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.add-photo-to-album",
+      "status": "ACTIVE"
+    },
+    "apply-edit": {
+      "apiName": "apply-edit",
+      "description": "Applies a non-destructive edit to an active photo. An orient edit rotates by 90, 180 or 270 degrees.",
+      "displayName": "Apply Edit",
+      "operations": [
+        {
+          "objectTypeApiName": "Edit",
           "type": "createObject"
         }
       ],
@@ -20,48 +80,21 @@
           "required": true,
           "typeClasses": []
         },
-        "canonicalTargetId": {
+        "editId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CanonicalTargetId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
+          "displayName": "EditId",
           "required": true,
           "typeClasses": []
         },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
+        "editKind": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
+          "displayName": "EditKind",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -69,12 +102,20 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
+                    "displayName": "orient",
+                    "value": "orient"
                   },
                   {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
+                    "displayName": "crop",
+                    "value": "crop"
+                  },
+                  {
+                    "displayName": "filter",
+                    "value": "filter"
+                  },
+                  {
+                    "displayName": "adjust",
+                    "value": "adjust"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -83,278 +124,216 @@
             }
           }
         },
-        "governanceStatus": {
+        "filterName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernanceStatus",
+          "displayName": "FilterName",
+          "required": false,
+          "typeClasses": []
+        },
+        "photoId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhotoId",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "ontologyVerificationState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
           "typeClasses": []
         },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceOrientation": {
+        "rotationDegrees": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "SourceOrientation",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetOrientation": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TargetOrientation",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "RotationDegrees",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.apply-orient-transform",
+      "rid": "ri.action.apply-edit",
       "status": "ACTIVE"
     },
-    "create-photo-album": {
-      "apiName": "create-photo-album",
-      "description": "Creates a new photo album with a given name, initializing it as empty and ready to receive photo files.",
-      "displayName": "Create Photo Album",
+    "correct-capture-date": {
+      "apiName": "correct-capture-date",
+      "description": "The user sets the capture date of a photo; the date source becomes user.",
+      "displayName": "Edit Date and Time",
       "operations": [
         {
-          "objectTypeApiName": "PhotoAlbum",
+          "objectTypeApiName": "PhotoMetadata",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dateSource": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DateSource",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "user",
+                    "value": "user"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "PhotoMetadata",
+            "objectTypeApiName": "PhotoMetadata",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.correct-capture-date",
+      "status": "ACTIVE"
+    },
+    "create-album": {
+      "apiName": "create-album",
+      "description": "Creates an empty album.",
+      "displayName": "Create Album",
+      "operations": [
+        {
+          "objectTypeApiName": "Album",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "albumName": {
+        "albumId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AlbumName",
+          "displayName": "AlbumId",
           "required": true,
           "typeClasses": []
         },
-        "canonicalTargetId": {
+        "title": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CanonicalTargetId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isArchived": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsArchived",
-          "required": true,
-          "typeClasses": []
-        },
-        "ontologyVerificationState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
-          "typeClasses": []
-        },
-        "photoCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PhotoCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "Title",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.create-photo-album",
+      "rid": "ri.action.create-album",
+      "status": "ACTIVE"
+    },
+    "create-face-group": {
+      "apiName": "create-face-group",
+      "description": "Creates a face group for a person recognised in the library.",
+      "displayName": "Create Person",
+      "operations": [
+        {
+          "objectTypeApiName": "FaceGroup",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "faceGroupId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FaceGroupId",
+          "required": true,
+          "typeClasses": []
+        },
+        "label": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Label",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-face-group",
+      "status": "ACTIVE"
+    },
+    "delete-album": {
+      "apiName": "delete-album",
+      "description": "Deletes an album that has no items and no active shares. Photos are not deleted.",
+      "displayName": "Delete Album",
+      "operations": [
+        {
+          "objectTypeApiName": "Album",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "Album",
+            "objectTypeApiName": "Album",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-album",
+      "status": "ACTIVE"
+    },
+    "delete-photo": {
+      "apiName": "delete-photo",
+      "description": "Permanently deletes a photo that is already in the trash and no longer in any album, share or face tag.",
+      "displayName": "Delete Photo Forever",
+      "operations": [
+        {
+          "objectTypeApiName": "Photo",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "Photo",
+            "objectTypeApiName": "Photo",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-photo",
       "status": "ACTIVE"
     },
     "extract-photo-metadata": {
       "apiName": "extract-photo-metadata",
-      "description": "Runs image/metadata on a photo file to extract EXIF data, creating a metadata record linked to the source file.",
+      "description": "Records the metadata read from a photo and where its capture date came from.",
       "displayName": "Extract Photo Metadata",
       "operations": [
         {
@@ -381,15 +360,6 @@
           "required": false,
           "typeClasses": []
         },
-        "canonicalTargetId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CanonicalTargetId",
-          "required": false,
-          "typeClasses": []
-        },
         "capturedAt": {
           "dataType": {
             "type": "timestamp"
@@ -399,39 +369,12 @@
           "required": true,
           "typeClasses": []
         },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
+        "dateSource": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
+          "displayName": "DateSource",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -439,12 +382,20 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
+                    "displayName": "exif",
+                    "value": "exif"
                   },
                   {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
+                    "displayName": "file-modified",
+                    "value": "file-modified"
+                  },
+                  {
+                    "displayName": "fallback",
+                    "value": "fallback"
+                  },
+                  {
+                    "displayName": "user",
+                    "value": "user"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -453,101 +404,39 @@
             }
           }
         },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isFallbackDate": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFallbackDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "ontologyVerificationState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
-          "typeClasses": []
-        },
-        "orientationDegrees": {
+        "exifOrientation": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "OrientationDegrees",
-          "required": false,
-          "typeClasses": []
-        },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "timeSource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TimeSource",
+          "displayName": "ExifOrientation",
           "required": true,
           "typeClasses": []
         },
-        "updatedAt": {
+        "hasLocation": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
+          "displayName": "HasLocation",
+          "required": true,
           "typeClasses": []
         },
-        "validationDigest": {
+        "metadataId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "MetadataId",
+          "required": true,
+          "typeClasses": []
+        },
+        "photoId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhotoId",
           "required": true,
           "typeClasses": []
         }
@@ -555,59 +444,76 @@
       "rid": "ri.action.extract-photo-metadata",
       "status": "ACTIVE"
     },
-    "flag-fallback-date": {
-      "apiName": "flag-fallback-date",
-      "description": "Marks a photo file as having a filesystem-derived date, triggering the File date badge in the UI.",
-      "displayName": "Flag Fallback Date",
+    "favorite-photo": {
+      "apiName": "favorite-photo",
+      "description": "Marks an active photo as a favorite.",
+      "displayName": "Add to Favorites",
       "operations": [
         {
-          "objectTypeApiName": "FallbackDateFlag",
-          "type": "createObject"
+          "objectTypeApiName": "Photo",
+          "type": "modifyObject"
         }
       ],
       "parameters": {
-        "canonicalTargetId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CanonicalTargetId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
+        "favoritedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
+          "displayName": "FavoritedAt",
+          "required": false,
           "typeClasses": []
         },
-        "egressPermitted": {
+        "isFavorite": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "EgressPermitted",
+          "displayName": "IsFavorite",
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Photo",
+            "objectTypeApiName": "Photo",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.favorite-photo",
+      "status": "ACTIVE"
+    },
+    "flag-fallback-date": {
+      "apiName": "flag-fallback-date",
+      "description": "Marks a capture date as a fallback because the EXIF date was missing or invalid.",
+      "displayName": "Flag Fallback Date",
+      "operations": [
+        {
+          "objectTypeApiName": "PhotoMetadata",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dateSource": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
+          "displayName": "DateSource",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -615,12 +521,8 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
+                    "displayName": "fallback",
+                    "value": "fallback"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -629,101 +531,14 @@
             }
           }
         },
-        "flaggedAt": {
+        "objectToModifyParameter": {
           "dataType": {
-            "type": "timestamp"
+            "objectApiName": "PhotoMetadata",
+            "objectTypeApiName": "PhotoMetadata",
+            "type": "object"
           },
           "description": "",
-          "displayName": "FlaggedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isFlagged": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFlagged",
-          "required": true,
-          "typeClasses": []
-        },
-        "ontologyVerificationState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
-          "typeClasses": []
-        },
-        "reason": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Reason",
-          "required": true,
-          "typeClasses": []
-        },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "Modify object",
           "required": true,
           "typeClasses": []
         }
@@ -731,189 +546,918 @@
       "rid": "ri.action.flag-fallback-date",
       "status": "ACTIVE"
     },
-    "grant-metadata-permission": {
-      "apiName": "grant-metadata-permission",
-      "description": "Grants image/metadata access to a principal for a scoped filesystem path, recording egress posture.",
-      "displayName": "Grant Metadata Permission",
+    "hide-face-group": {
+      "apiName": "hide-face-group",
+      "description": "Hides a person from the People view, or shows them again.",
+      "displayName": "Hide or Show Person",
       "operations": [
         {
-          "objectTypeApiName": "PermissionGrant",
-          "type": "createObject"
+          "objectTypeApiName": "FaceGroup",
+          "type": "modifyObject"
         }
       ],
       "parameters": {
-        "canonicalTargetId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CanonicalTargetId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
+        "isHidden": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "EgressPermitted",
+          "displayName": "IsHidden",
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "objectToModifyParameter": {
           "dataType": {
-            "type": "string"
+            "objectApiName": "FaceGroup",
+            "objectTypeApiName": "FaceGroup",
+            "type": "object"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "grantedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GrantedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "grantedTo": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GrantedTo",
-          "required": true,
-          "typeClasses": []
-        },
-        "isEgressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "ontologyVerificationState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
-          "typeClasses": []
-        },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "scopePath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ScopePath",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "Modify object",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.grant-metadata-permission",
+      "rid": "ri.action.hide-face-group",
+      "status": "ACTIVE"
+    },
+    "import-photo": {
+      "apiName": "import-photo",
+      "description": "Adds a photo or video whose bytes are already an Awai Drive (hozon) File.",
+      "displayName": "Import Photo",
+      "operations": [
+        {
+          "objectTypeApiName": "Photo",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "contentSha256": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentSha256",
+          "required": true,
+          "typeClasses": []
+        },
+        "fileName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FileName",
+          "required": true,
+          "typeClasses": []
+        },
+        "heightPx": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "HeightPx",
+          "required": true,
+          "typeClasses": []
+        },
+        "hozonFileId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HozonFileId",
+          "required": true,
+          "typeClasses": []
+        },
+        "mediaKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MediaKind",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "photo",
+                    "value": "photo"
+                  },
+                  {
+                    "displayName": "video",
+                    "value": "video"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "mimeType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MimeType",
+          "required": true,
+          "typeClasses": []
+        },
+        "photoId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhotoId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sizeBytes": {
+          "dataType": {
+            "type": "long"
+          },
+          "description": "",
+          "displayName": "SizeBytes",
+          "required": true,
+          "typeClasses": []
+        },
+        "widthPx": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WidthPx",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.import-photo",
+      "status": "ACTIVE"
+    },
+    "link-face-group-to-person": {
+      "apiName": "link-face-group-to-person",
+      "description": "Links a face group to a renrakusaki Person.",
+      "displayName": "Link Person to Contact",
+      "operations": [
+        {
+          "objectTypeApiName": "FaceGroup",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "FaceGroup",
+            "objectTypeApiName": "FaceGroup",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "renrakusakiPersonId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RenrakusakiPersonId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.link-face-group-to-person",
+      "status": "ACTIVE"
+    },
+    "remove-photo-from-album": {
+      "apiName": "remove-photo-from-album",
+      "description": "Takes a photo out of an album without deleting it.",
+      "displayName": "Remove Photo from Album",
+      "operations": [
+        {
+          "objectTypeApiName": "AlbumItem",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "AlbumItem",
+            "objectTypeApiName": "AlbumItem",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.remove-photo-from-album",
+      "status": "ACTIVE"
+    },
+    "rename-album": {
+      "apiName": "rename-album",
+      "description": "Changes an album's title.",
+      "displayName": "Rename Album",
+      "operations": [
+        {
+          "objectTypeApiName": "Album",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Album",
+            "objectTypeApiName": "Album",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.rename-album",
+      "status": "ACTIVE"
+    },
+    "restore-photo": {
+      "apiName": "restore-photo",
+      "description": "Restores a trashed photo.",
+      "displayName": "Restore Photo",
+      "operations": [
+        {
+          "objectTypeApiName": "Photo",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "lifecycleState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LifecycleState",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "active",
+                    "value": "active"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Photo",
+            "objectTypeApiName": "Photo",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.restore-photo",
+      "status": "ACTIVE"
+    },
+    "revert-edit": {
+      "apiName": "revert-edit",
+      "description": "Reverts an applied edit.",
+      "displayName": "Revert Edit",
+      "operations": [
+        {
+          "objectTypeApiName": "Edit",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "editState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EditState",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "reverted",
+                    "value": "reverted"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Edit",
+            "objectTypeApiName": "Edit",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "revertedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RevertedAt",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.revert-edit",
+      "status": "ACTIVE"
+    },
+    "revoke-share": {
+      "apiName": "revoke-share",
+      "description": "Revokes an active share.",
+      "displayName": "Stop Sharing",
+      "operations": [
+        {
+          "objectTypeApiName": "Share",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Share",
+            "objectTypeApiName": "Share",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "revokedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RevokedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "shareState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShareState",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "revoked",
+                    "value": "revoked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        }
+      },
+      "rid": "ri.action.revoke-share",
+      "status": "ACTIVE"
+    },
+    "set-album-cover": {
+      "apiName": "set-album-cover",
+      "description": "Uses a photo that is in the album as its cover.",
+      "displayName": "Set Album Cover",
+      "operations": [
+        {
+          "objectTypeApiName": "Album",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "coverPhotoId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CoverPhotoId",
+          "required": true,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Album",
+            "objectTypeApiName": "Album",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.set-album-cover",
+      "status": "ACTIVE"
+    },
+    "share-album": {
+      "apiName": "share-album",
+      "description": "Shares an album with a renrakusaki contact or by link. Requires a consent receipt (KOTOBA-164).",
+      "displayName": "Share Album",
+      "operations": [
+        {
+          "objectTypeApiName": "Share",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actor": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Actor",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "user",
+                    "value": "user"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "albumId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AlbumId",
+          "required": true,
+          "typeClasses": []
+        },
+        "consentReceiptId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentReceiptId",
+          "required": false,
+          "typeClasses": []
+        },
+        "consentScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentScope",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "none",
+                    "value": "none"
+                  },
+                  {
+                    "displayName": "confirm",
+                    "value": "confirm"
+                  },
+                  {
+                    "displayName": "owner",
+                    "value": "owner"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "granteeKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GranteeKind",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "person",
+                    "value": "person"
+                  },
+                  {
+                    "displayName": "link",
+                    "value": "link"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "granteePersonId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GranteePersonId",
+          "required": false,
+          "typeClasses": []
+        },
+        "shareId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShareId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sharedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SharedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.share-album",
+      "status": "ACTIVE"
+    },
+    "share-photo": {
+      "apiName": "share-photo",
+      "description": "Shares an active photo with a renrakusaki contact or by link. Requires a consent receipt (KOTOBA-164).",
+      "displayName": "Share Photo",
+      "operations": [
+        {
+          "objectTypeApiName": "Share",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actor": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Actor",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "user",
+                    "value": "user"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "consentReceiptId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentReceiptId",
+          "required": false,
+          "typeClasses": []
+        },
+        "consentScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentScope",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "none",
+                    "value": "none"
+                  },
+                  {
+                    "displayName": "confirm",
+                    "value": "confirm"
+                  },
+                  {
+                    "displayName": "owner",
+                    "value": "owner"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "granteeKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GranteeKind",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "person",
+                    "value": "person"
+                  },
+                  {
+                    "displayName": "link",
+                    "value": "link"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "granteePersonId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GranteePersonId",
+          "required": false,
+          "typeClasses": []
+        },
+        "photoId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhotoId",
+          "required": true,
+          "typeClasses": []
+        },
+        "shareId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShareId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sharedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SharedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.share-photo",
+      "status": "ACTIVE"
+    },
+    "tag-face": {
+      "apiName": "tag-face",
+      "description": "Records that a person's face appears in an active photo.",
+      "displayName": "Tag Face",
+      "operations": [
+        {
+          "objectTypeApiName": "FaceTag",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "confirmed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Confirmed",
+          "required": true,
+          "typeClasses": []
+        },
+        "faceGroupId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FaceGroupId",
+          "required": true,
+          "typeClasses": []
+        },
+        "faceTagId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FaceTagId",
+          "required": true,
+          "typeClasses": []
+        },
+        "photoId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhotoId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.tag-face",
+      "status": "ACTIVE"
+    },
+    "trash-photo": {
+      "apiName": "trash-photo",
+      "description": "Moves an active photo to the trash.",
+      "displayName": "Move Photo to Trash",
+      "operations": [
+        {
+          "objectTypeApiName": "Photo",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "lifecycleState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LifecycleState",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "trashed",
+                    "value": "trashed"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Photo",
+            "objectTypeApiName": "Photo",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "trashedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TrashedAt",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.trash-photo",
+      "status": "ACTIVE"
+    },
+    "unfavorite-photo": {
+      "apiName": "unfavorite-photo",
+      "description": "Removes a photo from favorites.",
+      "displayName": "Remove from Favorites",
+      "operations": [
+        {
+          "objectTypeApiName": "Photo",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "isFavorite": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFavorite",
+          "required": true,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Photo",
+            "objectTypeApiName": "Photo",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.unfavorite-photo",
+      "status": "ACTIVE"
+    },
+    "untag-face": {
+      "apiName": "untag-face",
+      "description": "Removes a face tag that was wrong.",
+      "displayName": "Remove Face Tag",
+      "operations": [
+        {
+          "objectTypeApiName": "FaceTag",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "FaceTag",
+            "objectTypeApiName": "FaceTag",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.untag-face",
       "status": "ACTIVE"
     }
   },
@@ -1018,7 +1562,7 @@
     }
   },
   "objectTypes": {
-    "FallbackDateFlag": {
+    "Album": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
         "gov.DomainGovernedArtifact": {
@@ -1030,678 +1574,63 @@
       },
       "linkTypes": [
         {
-          "apiName": "flaggedFile",
-          "cardinality": "ONE",
-          "displayName": "flaggedFile",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhotoFile.photo-file-has-fallback-flag.FallbackDateFlag",
-          "objectTypeApiName": "PhotoFile",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "FallbackDateFlag",
-        "datasources": [],
-        "description": "A flag record marking that a photo's date was derived from filesystem modification time rather than EXIF capture time.",
-        "displayName": "Fallback Date Flag",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "canonicalTargetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.FallbackDateFlag.canonicalTargetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.FallbackDateFlag.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.FallbackDateFlag.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.FallbackDateFlag.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.FallbackDateFlag.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "flaggedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "FlaggedAt",
-            "rid": "ri.FallbackDateFlag.flaggedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.FallbackDateFlag.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isFlagged": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsFlagged",
-            "rid": "ri.FallbackDateFlag.isFlagged",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ontologyVerificationState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.FallbackDateFlag.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reason": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Reason",
-            "rid": "ri.FallbackDateFlag.reason",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.FallbackDateFlag.repositoryAnchorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.FallbackDateFlag.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.FallbackDateFlag.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.FallbackDateFlag",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "OrientTransform": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "gov.DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "sourceMetadata",
-          "cardinality": "ONE",
-          "displayName": "sourceMetadata",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhotoMetadata.metadata-has-orient-transform.OrientTransform",
-          "objectTypeApiName": "PhotoMetadata",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "OrientTransform",
-        "datasources": [],
-        "description": "A computed orient correction record produced by the photos_orient WASM module, normalizing image orientation.",
-        "displayName": "Orient Transform",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "appliedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AppliedAt",
-            "rid": "ri.OrientTransform.appliedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "canonicalTargetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.OrientTransform.canonicalTargetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.OrientTransform.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.OrientTransform.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.OrientTransform.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.OrientTransform.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.OrientTransform.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ontologyVerificationState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.OrientTransform.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.OrientTransform.repositoryAnchorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceOrientation": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "SourceOrientation",
-            "rid": "ri.OrientTransform.sourceOrientation",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetOrientation": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TargetOrientation",
-            "rid": "ri.OrientTransform.targetOrientation",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.OrientTransform.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.OrientTransform.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.OrientTransform",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "PermissionGrant": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "gov.DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "coveredAlbums",
+          "apiName": "items",
           "cardinality": "MANY",
-          "displayName": "coveredAlbums",
-          "linkTypeRid": "ri.PermissionGrant.permission-grant-covers-album.PhotoAlbum",
-          "objectTypeApiName": "PhotoAlbum",
+          "displayName": "items",
+          "linkTypeRid": "ri.Album.album-item-in-album.AlbumItem",
+          "objectTypeApiName": "AlbumItem",
           "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "PermissionGrant",
-        "datasources": [],
-        "description": "A record of a metadata permission grant, tracking who was given access to image/metadata capabilities and under what scope.",
-        "displayName": "Permission Grant",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
         },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "canonicalTargetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.PermissionGrant.canonicalTargetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.PermissionGrant.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.PermissionGrant.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.PermissionGrant.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.PermissionGrant.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.PermissionGrant.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "grantedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GrantedAt",
-            "rid": "ri.PermissionGrant.grantedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "grantedTo": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GrantedTo",
-            "rid": "ri.PermissionGrant.grantedTo",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isEgressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsEgressPermitted",
-            "rid": "ri.PermissionGrant.isEgressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ontologyVerificationState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.PermissionGrant.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.PermissionGrant.repositoryAnchorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scopePath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ScopePath",
-            "rid": "ri.PermissionGrant.scopePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.PermissionGrant.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.PermissionGrant.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.PermissionGrant",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "PhotoAlbum": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "gov.DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
         {
-          "apiName": "photoFiles",
+          "apiName": "coverPhoto",
+          "cardinality": "ONE",
+          "displayName": "coverPhoto",
+          "foreignKeyPropertyApiName": "coverPhotoId",
+          "linkTypeRid": "ri.Photo.album-cover-photo.Album",
+          "objectTypeApiName": "Photo",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "shares",
           "cardinality": "MANY",
-          "displayName": "photoFiles",
-          "linkTypeRid": "ri.PhotoAlbum.album-contains-photo-file.PhotoFile",
-          "objectTypeApiName": "PhotoFile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "grantingRecord",
-          "cardinality": "ONE",
-          "displayName": "grantingRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PermissionGrant.permission-grant-covers-album.PhotoAlbum",
-          "objectTypeApiName": "PermissionGrant",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "repositoryAnchor",
-          "cardinality": "ONE",
-          "displayName": "repositoryAnchor",
-          "foreignKeyPropertyApiName": "repositoryAnchorId",
-          "linkTypeRid": "ri.gov.RepositoryAnchor.app-photos-to-repository-anchor.PhotoAlbum",
-          "objectTypeApiName": "gov.RepositoryAnchor",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "canonicalDomain",
-          "cardinality": "ONE",
-          "displayName": "canonicalDomain",
-          "foreignKeyPropertyApiName": "canonicalTargetId",
-          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-photos-to-canonical-parent.PhotoAlbum",
-          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "displayName": "shares",
+          "linkTypeRid": "ri.Album.share-of-album.Share",
+          "objectTypeApiName": "Share",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "PhotoAlbum",
+        "apiName": "Album",
         "datasources": [],
-        "description": "A user-created album that groups photo files and their extracted metadata into a browsable collection.",
-        "displayName": "Photo Album",
+        "description": "A named, ordered collection of photos chosen by the user.",
+        "displayName": "Album",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "albumId",
         "properties": {
-          "albumName": {
+          "albumId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AlbumName",
-            "rid": "ri.PhotoAlbum.albumName",
+            "displayName": "AlbumId",
+            "rid": "ri.Album.albumId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "canonicalTargetId": {
+          "coverPhotoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.PhotoAlbum.canonicalTargetId",
+            "displayName": "CoverPhotoId",
+            "rid": "ri.Album.coverPhotoId",
             "status": {
               "type": "active"
             },
@@ -1713,7 +1642,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.PhotoAlbum.createdAt",
+            "rid": "ri.Album.createdAt",
             "status": {
               "type": "active"
             },
@@ -1725,19 +1654,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.PhotoAlbum.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.PhotoAlbum.entityId",
+            "rid": "ri.Album.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1749,7 +1666,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.PhotoAlbum.executionMode",
+            "rid": "ri.Album.executionMode",
             "status": {
               "type": "active"
             },
@@ -1761,55 +1678,19 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.PhotoAlbum.governanceStatus",
+            "rid": "ri.Album.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isArchived": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsArchived",
-            "rid": "ri.PhotoAlbum.isArchived",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ontologyVerificationState": {
+          "title": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.PhotoAlbum.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "photoCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PhotoCount",
-            "rid": "ri.PhotoAlbum.photoCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.PhotoAlbum.repositoryAnchorId",
+            "displayName": "Title",
+            "rid": "ri.Album.title",
             "status": {
               "type": "active"
             },
@@ -1821,7 +1702,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.PhotoAlbum.updatedAt",
+            "rid": "ri.Album.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1833,7 +1714,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.PhotoAlbum.validationDigest",
+            "rid": "ri.Album.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1841,13 +1722,13 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.PhotoAlbum",
+        "rid": "ri.Album",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "title"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "PhotoFile": {
+    "AlbumItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
         "gov.DomainGovernedArtifact": {
@@ -1862,48 +1743,65 @@
           "apiName": "album",
           "cardinality": "ONE",
           "displayName": "album",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhotoAlbum.album-contains-photo-file.PhotoFile",
-          "objectTypeApiName": "PhotoAlbum",
+          "foreignKeyPropertyApiName": "albumId",
+          "linkTypeRid": "ri.Album.album-item-in-album.AlbumItem",
+          "objectTypeApiName": "Album",
           "status": "ACTIVE"
         },
         {
-          "apiName": "metadataRecords",
-          "cardinality": "MANY",
-          "displayName": "metadataRecords",
-          "linkTypeRid": "ri.PhotoFile.photo-file-has-metadata.PhotoMetadata",
-          "objectTypeApiName": "PhotoMetadata",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "fallbackFlags",
-          "cardinality": "MANY",
-          "displayName": "fallbackFlags",
-          "linkTypeRid": "ri.PhotoFile.photo-file-has-fallback-flag.FallbackDateFlag",
-          "objectTypeApiName": "FallbackDateFlag",
+          "apiName": "photo",
+          "cardinality": "ONE",
+          "displayName": "photo",
+          "foreignKeyPropertyApiName": "photoId",
+          "linkTypeRid": "ri.Photo.album-item-shows-photo.AlbumItem",
+          "objectTypeApiName": "Photo",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "PhotoFile",
+        "apiName": "AlbumItem",
         "datasources": [],
-        "description": "An individual image file discovered via fs/browse, representing the raw artifact before metadata extraction.",
-        "displayName": "Photo File",
+        "description": "One photo's place in one album.",
+        "displayName": "Album Item",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "albumItemId",
         "properties": {
-          "canonicalTargetId": {
+          "addedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AddedAt",
+            "rid": "ri.AlbumItem.addedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "albumId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.PhotoFile.canonicalTargetId",
+            "displayName": "AlbumId",
+            "rid": "ri.AlbumItem.albumId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "albumItemId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AlbumItemId",
+            "rid": "ri.AlbumItem.albumItemId",
             "status": {
               "type": "active"
             },
@@ -1915,7 +1813,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.PhotoFile.createdAt",
+            "rid": "ri.AlbumItem.createdAt",
             "status": {
               "type": "active"
             },
@@ -1927,19 +1825,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.PhotoFile.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.PhotoFile.entityId",
+            "rid": "ri.AlbumItem.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1951,43 +1837,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.PhotoFile.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fileModifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "FileModifiedAt",
-            "rid": "ri.PhotoFile.fileModifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "filePath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FilePath",
-            "rid": "ri.PhotoFile.filePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fileSizeBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FileSizeBytes",
-            "rid": "ri.PhotoFile.fileSizeBytes",
+            "rid": "ri.AlbumItem.executionMode",
             "status": {
               "type": "active"
             },
@@ -1999,43 +1849,31 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.PhotoFile.governanceStatus",
+            "rid": "ri.AlbumItem.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMetadataDenied": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsMetadataDenied",
-            "rid": "ri.PhotoFile.isMetadataDenied",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ontologyVerificationState": {
+          "photoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.PhotoFile.ontologyVerificationState",
+            "displayName": "PhotoId",
+            "rid": "ri.AlbumItem.photoId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "repositoryAnchorId": {
+          "position": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.PhotoFile.repositoryAnchorId",
+            "displayName": "Position",
+            "rid": "ri.AlbumItem.position",
             "status": {
               "type": "active"
             },
@@ -2047,7 +1885,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.PhotoFile.updatedAt",
+            "rid": "ri.AlbumItem.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2059,7 +1897,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.PhotoFile.validationDigest",
+            "rid": "ri.AlbumItem.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2067,9 +1905,932 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.PhotoFile",
+        "rid": "ri.AlbumItem",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "albumItemId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Edit": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "photo",
+          "cardinality": "ONE",
+          "displayName": "photo",
+          "foreignKeyPropertyApiName": "photoId",
+          "linkTypeRid": "ri.Photo.edit-of-photo.Edit",
+          "objectTypeApiName": "Photo",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Edit",
+        "datasources": [],
+        "description": "A non-destructive edit of a photo (orient, crop, filter or adjust) that can be reverted.",
+        "displayName": "Edit",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "editId",
+        "properties": {
+          "appliedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AppliedAt",
+            "rid": "ri.Edit.appliedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Edit.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "editId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EditId",
+            "rid": "ri.Edit.editId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "editKind": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EditKind",
+            "rid": "ri.Edit.editKind",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "editState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EditState",
+            "rid": "ri.Edit.editState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Edit.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Edit.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "filterName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FilterName",
+            "rid": "ri.Edit.filterName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Edit.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "photoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PhotoId",
+            "rid": "ri.Edit.photoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revertedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RevertedAt",
+            "rid": "ri.Edit.revertedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rotationDegrees": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RotationDegrees",
+            "rid": "ri.Edit.rotationDegrees",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Edit.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Edit.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Edit",
+        "status": "ACTIVE",
+        "titleProperty": "editId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FaceGroup": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "contact",
+          "cardinality": "ONE",
+          "displayName": "contact",
+          "foreignKeyPropertyApiName": "renrakusakiPersonId",
+          "linkTypeRid": "ri.renrakusaki.Person.face-group-is-person.FaceGroup",
+          "objectTypeApiName": "renrakusaki.Person",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "faceTags",
+          "cardinality": "MANY",
+          "displayName": "faceTags",
+          "linkTypeRid": "ri.FaceGroup.face-tag-of-group.FaceTag",
+          "objectTypeApiName": "FaceTag",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "FaceGroup",
+        "datasources": [],
+        "description": "A group of faces the library recognises as one person, optionally linked to a renrakusaki contact.",
+        "displayName": "Person",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "faceGroupId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FaceGroup.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.FaceGroup.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.FaceGroup.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "faceGroupId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FaceGroupId",
+            "rid": "ri.FaceGroup.faceGroupId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.FaceGroup.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isHidden": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsHidden",
+            "rid": "ri.FaceGroup.isHidden",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "label": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Label",
+            "rid": "ri.FaceGroup.label",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renrakusakiPersonId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RenrakusakiPersonId",
+            "rid": "ri.FaceGroup.renrakusakiPersonId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FaceGroup.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.FaceGroup.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.FaceGroup",
+        "status": "ACTIVE",
+        "titleProperty": "label"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FaceTag": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "faceGroup",
+          "cardinality": "ONE",
+          "displayName": "faceGroup",
+          "foreignKeyPropertyApiName": "faceGroupId",
+          "linkTypeRid": "ri.FaceGroup.face-tag-of-group.FaceTag",
+          "objectTypeApiName": "FaceGroup",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "photo",
+          "cardinality": "ONE",
+          "displayName": "photo",
+          "foreignKeyPropertyApiName": "photoId",
+          "linkTypeRid": "ri.Photo.face-tag-in-photo.FaceTag",
+          "objectTypeApiName": "Photo",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "FaceTag",
+        "datasources": [],
+        "description": "One face of a person (face group) found in one photo.",
+        "displayName": "Face Tag",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "faceTagId",
+        "properties": {
+          "confirmed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Confirmed",
+            "rid": "ri.FaceTag.confirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FaceTag.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.FaceTag.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.FaceTag.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "faceGroupId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FaceGroupId",
+            "rid": "ri.FaceTag.faceGroupId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "faceTagId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FaceTagId",
+            "rid": "ri.FaceTag.faceTagId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.FaceTag.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "photoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PhotoId",
+            "rid": "ri.FaceTag.photoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FaceTag.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.FaceTag.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.FaceTag",
+        "status": "ACTIVE",
+        "titleProperty": "faceTagId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Photo": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "hozonFile",
+          "cardinality": "ONE",
+          "displayName": "hozonFile",
+          "foreignKeyPropertyApiName": "hozonFileId",
+          "linkTypeRid": "ri.hozon.File.photo-stored-in-hozon-file.Photo",
+          "objectTypeApiName": "hozon.File",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "metadata",
+          "cardinality": "MANY",
+          "displayName": "metadata",
+          "linkTypeRid": "ri.Photo.metadata-of-photo.PhotoMetadata",
+          "objectTypeApiName": "PhotoMetadata",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "albumItems",
+          "cardinality": "MANY",
+          "displayName": "albumItems",
+          "linkTypeRid": "ri.Photo.album-item-shows-photo.AlbumItem",
+          "objectTypeApiName": "AlbumItem",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coverOfAlbums",
+          "cardinality": "MANY",
+          "displayName": "coverOfAlbums",
+          "linkTypeRid": "ri.Photo.album-cover-photo.Album",
+          "objectTypeApiName": "Album",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "faceTags",
+          "cardinality": "MANY",
+          "displayName": "faceTags",
+          "linkTypeRid": "ri.Photo.face-tag-in-photo.FaceTag",
+          "objectTypeApiName": "FaceTag",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "shares",
+          "cardinality": "MANY",
+          "displayName": "shares",
+          "linkTypeRid": "ri.Photo.share-of-photo.Share",
+          "objectTypeApiName": "Share",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "edits",
+          "cardinality": "MANY",
+          "displayName": "edits",
+          "linkTypeRid": "ri.Photo.edit-of-photo.Edit",
+          "objectTypeApiName": "Edit",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-photos-to-repository-anchor.Photo",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-photos-to-canonical-parent.Photo",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Photo",
+        "datasources": [],
+        "description": "A photo or video in the library. Its bytes are an Awai Drive (hozon) File; favorite and trash state live here.",
+        "displayName": "Photo",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "photoId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Photo.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capturedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CapturedAt",
+            "rid": "ri.Photo.capturedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentSha256",
+            "rid": "ri.Photo.contentSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Photo.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Photo.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Photo.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "favoritedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FavoritedAt",
+            "rid": "ri.Photo.favoritedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fileName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FileName",
+            "rid": "ri.Photo.fileName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Photo.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "heightPx": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "HeightPx",
+            "rid": "ri.Photo.heightPx",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hozonFileId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HozonFileId",
+            "rid": "ri.Photo.hozonFileId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isFavorite": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFavorite",
+            "rid": "ri.Photo.isFavorite",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lifecycleState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LifecycleState",
+            "rid": "ri.Photo.lifecycleState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mediaKind": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MediaKind",
+            "rid": "ri.Photo.mediaKind",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mimeType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MimeType",
+            "rid": "ri.Photo.mimeType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "photoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PhotoId",
+            "rid": "ri.Photo.photoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Photo.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sizeBytes": {
+            "dataType": {
+              "type": "long"
+            },
+            "displayName": "SizeBytes",
+            "rid": "ri.Photo.sizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trashedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TrashedAt",
+            "rid": "ri.Photo.trashedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Photo.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Photo.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "widthPx": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WidthPx",
+            "rid": "ri.Photo.widthPx",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Photo",
+        "status": "ACTIVE",
+        "titleProperty": "fileName"
       },
       "sharedPropertyTypeMapping": {}
     },
@@ -2085,20 +2846,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceFile",
+          "apiName": "photo",
           "cardinality": "ONE",
-          "displayName": "sourceFile",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhotoFile.photo-file-has-metadata.PhotoMetadata",
-          "objectTypeApiName": "PhotoFile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "orientTransforms",
-          "cardinality": "MANY",
-          "displayName": "orientTransforms",
-          "linkTypeRid": "ri.PhotoMetadata.metadata-has-orient-transform.OrientTransform",
-          "objectTypeApiName": "OrientTransform",
+          "displayName": "photo",
+          "foreignKeyPropertyApiName": "photoId",
+          "linkTypeRid": "ri.Photo.metadata-of-photo.PhotoMetadata",
+          "objectTypeApiName": "Photo",
           "status": "ACTIVE"
         }
       ],
@@ -2106,7 +2859,7 @@
         "aliases": [],
         "apiName": "PhotoMetadata",
         "datasources": [],
-        "description": "EXIF-derived metadata record extracted from a photo file, including capture time and orientation.",
+        "description": "EXIF-derived metadata of one photo, with where its capture date came from (EXIF, file time, fallback or the user).",
         "displayName": "Photo Metadata",
         "icon": {
           "color": "#2D72D2",
@@ -2114,7 +2867,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "metadataId",
         "properties": {
           "cameraMake": {
             "dataType": {
@@ -2134,18 +2887,6 @@
             },
             "displayName": "CameraModel",
             "rid": "ri.PhotoMetadata.cameraModel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "canonicalTargetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.PhotoMetadata.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2176,24 +2917,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
+          "dateSource": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "EgressPermitted",
-            "rid": "ri.PhotoMetadata.egressPermitted",
+            "displayName": "DateSource",
+            "rid": "ri.PhotoMetadata.dateSource",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "egressPermitted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "EntityId",
-            "rid": "ri.PhotoMetadata.entityId",
+            "displayName": "EgressPermitted",
+            "rid": "ri.PhotoMetadata.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2212,6 +2953,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "exifOrientation": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ExifOrientation",
+            "rid": "ri.PhotoMetadata.exifOrientation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2224,60 +2977,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFallbackDate": {
+          "hasLocation": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFallbackDate",
-            "rid": "ri.PhotoMetadata.isFallbackDate",
+            "displayName": "HasLocation",
+            "rid": "ri.PhotoMetadata.hasLocation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ontologyVerificationState": {
+          "metadataId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.PhotoMetadata.ontologyVerificationState",
+            "displayName": "MetadataId",
+            "rid": "ri.PhotoMetadata.metadataId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "orientationDegrees": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "OrientationDegrees",
-            "rid": "ri.PhotoMetadata.orientationDegrees",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
+          "photoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.PhotoMetadata.repositoryAnchorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "timeSource": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TimeSource",
-            "rid": "ri.PhotoMetadata.timeSource",
+            "displayName": "PhotoId",
+            "rid": "ri.PhotoMetadata.photoId",
             "status": {
               "type": "active"
             },
@@ -2311,7 +3040,235 @@
         },
         "rid": "ri.PhotoMetadata",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "metadataId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Share": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "photo",
+          "cardinality": "ONE",
+          "displayName": "photo",
+          "foreignKeyPropertyApiName": "photoId",
+          "linkTypeRid": "ri.Photo.share-of-photo.Share",
+          "objectTypeApiName": "Photo",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "album",
+          "cardinality": "ONE",
+          "displayName": "album",
+          "foreignKeyPropertyApiName": "albumId",
+          "linkTypeRid": "ri.Album.share-of-album.Share",
+          "objectTypeApiName": "Album",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "grantee",
+          "cardinality": "ONE",
+          "displayName": "grantee",
+          "foreignKeyPropertyApiName": "granteePersonId",
+          "linkTypeRid": "ri.renrakusaki.Person.share-with-person.Share",
+          "objectTypeApiName": "renrakusaki.Person",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Share",
+        "datasources": [],
+        "description": "A photo or album shared with a renrakusaki contact or by link. Creating one is an external transmission gated by the KOTOBA-164 consent rule.",
+        "displayName": "Share",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "shareId",
+        "properties": {
+          "albumId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AlbumId",
+            "rid": "ri.Share.albumId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Share.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Share.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Share.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Share.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "granteeKind": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GranteeKind",
+            "rid": "ri.Share.granteeKind",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "granteePersonId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GranteePersonId",
+            "rid": "ri.Share.granteePersonId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "photoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PhotoId",
+            "rid": "ri.Share.photoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revokedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RevokedAt",
+            "rid": "ri.Share.revokedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shareId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShareId",
+            "rid": "ri.Share.shareId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shareState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShareState",
+            "rid": "ri.Share.shareState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sharedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SharedAt",
+            "rid": "ri.Share.sharedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Share.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Share.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Share",
+        "status": "ACTIVE",
+        "titleProperty": "shareId"
       },
       "sharedPropertyTypeMapping": {}
     },
@@ -2323,8 +3280,8 @@
           "apiName": "appPhotosGovernedRecords",
           "cardinality": "MANY",
           "displayName": "appPhotosGovernedRecords",
-          "linkTypeRid": "ri.gov.RepositoryAnchor.app-photos-to-repository-anchor.PhotoAlbum",
-          "objectTypeApiName": "PhotoAlbum",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-photos-to-repository-anchor.Photo",
+          "objectTypeApiName": "Photo",
           "status": "ACTIVE"
         }
       ],
@@ -2384,6 +3341,51 @@
       },
       "sharedPropertyTypeMapping": {}
     },
+    "hozon.File": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shashinPhotos",
+          "cardinality": "MANY",
+          "displayName": "shashinPhotos",
+          "linkTypeRid": "ri.hozon.File.photo-stored-in-hozon-file.Photo",
+          "objectTypeApiName": "Photo",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "hozon.File",
+        "datasources": [],
+        "displayName": "Hozon File",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "fileId",
+        "properties": {
+          "fileId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "fileId",
+            "rid": "ri.hozon.File.fileId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.hozon.File",
+        "status": "ACTIVE",
+        "titleProperty": "fileId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
     "oac.SekaiShushuDomain": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {},
@@ -2392,8 +3394,8 @@
           "apiName": "appPhotosDomainItems",
           "cardinality": "MANY",
           "displayName": "appPhotosDomainItems",
-          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-photos-to-canonical-parent.PhotoAlbum",
-          "objectTypeApiName": "PhotoAlbum",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-photos-to-canonical-parent.Photo",
+          "objectTypeApiName": "Photo",
           "status": "ACTIVE"
         }
       ],
@@ -2440,15 +3442,192 @@
         "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "renrakusaki.Person": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shashinFaceGroups",
+          "cardinality": "MANY",
+          "displayName": "shashinFaceGroups",
+          "linkTypeRid": "ri.renrakusaki.Person.face-group-is-person.FaceGroup",
+          "objectTypeApiName": "FaceGroup",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "shashinSharesReceived",
+          "cardinality": "MANY",
+          "displayName": "shashinSharesReceived",
+          "linkTypeRid": "ri.renrakusaki.Person.share-with-person.Share",
+          "objectTypeApiName": "Share",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "renrakusaki.Person",
+        "datasources": [],
+        "displayName": "Renrakusaki Person",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "personId",
+        "properties": {
+          "personId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "personId",
+            "rid": "ri.renrakusaki.Person.personId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.renrakusaki.Person",
+        "status": "ACTIVE",
+        "titleProperty": "personId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppShashin",
-    "description": "Ontology for a photo album application that separates filesystem browsing from EXIF metadata extraction, models fallback date provenance, and governs permission grants and orient transforms.",
-    "displayName": "Photos on Mokuroku",
+    "description": "User ontology for Awai Photos (Google Photos counterpart): photos stored as hozon Files, photo metadata, albums, people (face groups linked to renrakusaki contacts), consent-gated shares, edits, favorites and trash, with date-range, album, person and favorites Functions.",
+    "displayName": "Awai Photos Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-shashin-v1"
   },
-  "queryTypes": {},
+  "queryTypes": {
+    "albumContents": {
+      "apiName": "albumContents",
+      "description": "Active photos in an album, in album order.",
+      "displayName": "Album Contents",
+      "output": {
+        "objectApiName": "Photo",
+        "objectTypeApiName": "Photo",
+        "type": "objectSet"
+      },
+      "parameters": {
+        "albumId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Album to open",
+          "required": true
+        }
+      },
+      "rid": "ri.function-registry.main.function.networkAwaiAppShashin.albumContents",
+      "typeReferences": {},
+      "version": "1.0.0"
+    },
+    "favoritePhotos": {
+      "apiName": "favoritePhotos",
+      "description": "Active favorite photos, most recently favorited first.",
+      "displayName": "Favorites",
+      "output": {
+        "objectApiName": "Photo",
+        "objectTypeApiName": "Photo",
+        "type": "objectSet"
+      },
+      "parameters": {},
+      "rid": "ri.function-registry.main.function.networkAwaiAppShashin.favoritePhotos",
+      "typeReferences": {},
+      "version": "1.0.0"
+    },
+    "photosByDateRange": {
+      "apiName": "photosByDateRange",
+      "description": "Active photos captured at or after start and before end, newest first.",
+      "displayName": "Photos by Date Range",
+      "output": {
+        "objectApiName": "Photo",
+        "objectTypeApiName": "Photo",
+        "type": "objectSet"
+      },
+      "parameters": {
+        "end": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "Exclusive end",
+          "required": true
+        },
+        "start": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "Inclusive start",
+          "required": true
+        }
+      },
+      "rid": "ri.function-registry.main.function.networkAwaiAppShashin.photosByDateRange",
+      "typeReferences": {},
+      "version": "1.0.0"
+    },
+    "photosOfContact": {
+      "apiName": "photosOfContact",
+      "description": "Active photos of the face groups linked to a renrakusaki Person, newest first.",
+      "displayName": "Photos of a Contact",
+      "output": {
+        "objectApiName": "Photo",
+        "objectTypeApiName": "Photo",
+        "type": "objectSet"
+      },
+      "parameters": {
+        "personId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "renrakusaki Person primary key",
+          "required": true
+        }
+      },
+      "rid": "ri.function-registry.main.function.networkAwaiAppShashin.photosOfContact",
+      "typeReferences": {},
+      "version": "1.0.0"
+    },
+    "photosOfPerson": {
+      "apiName": "photosOfPerson",
+      "description": "Active photos in which a person (face group) is tagged, newest first.",
+      "displayName": "Photos of a Person",
+      "output": {
+        "objectApiName": "Photo",
+        "objectTypeApiName": "Photo",
+        "type": "objectSet"
+      },
+      "parameters": {
+        "faceGroupId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Person (face group)",
+          "required": true
+        }
+      },
+      "rid": "ri.function-registry.main.function.networkAwaiAppShashin.photosOfPerson",
+      "typeReferences": {},
+      "version": "1.0.0"
+    },
+    "trashedPhotos": {
+      "apiName": "trashedPhotos",
+      "description": "Photos in the trash, most recently trashed first.",
+      "displayName": "Trash",
+      "output": {
+        "objectApiName": "Photo",
+        "objectTypeApiName": "Photo",
+        "type": "objectSet"
+      },
+      "parameters": {},
+      "rid": "ri.function-registry.main.function.networkAwaiAppShashin.trashedPhotos",
+      "typeReferences": {},
+      "version": "1.0.0"
+    }
+  },
   "sharedPropertyTypes": {
     "gov.egressPermitted": {
       "apiName": "gov.egressPermitted",

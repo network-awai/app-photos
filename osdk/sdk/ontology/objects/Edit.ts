@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhotoAlbum } from './PhotoAlbum.js';
-import type { PhotoMetadata } from './PhotoMetadata.js';
-import type { FallbackDateFlag } from './FallbackDateFlag.js';
+import type { Photo } from './Photo.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhotoFile {
+export namespace Edit {
   export type PropertyKeys =
-    | 'canonicalTargetId'
+    | 'appliedAt'
     | 'createdAt'
+    | 'editId'
+    | 'editKind'
+    | 'editState'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'fileModifiedAt'
-    | 'filePath'
-    | 'fileSizeBytes'
+    | 'filterName'
     | 'governanceStatus'
-    | 'isMetadataDenied'
-    | 'ontologyVerificationState'
-    | 'repositoryAnchorId'
+    | 'photoId'
+    | 'revertedAt'
+    | 'rotationDegrees'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly album: $SingleLinkAccessor<PhotoAlbum>;
-    readonly fallbackFlags: FallbackDateFlag.ObjectSet;
-    readonly metadataRecords: PhotoMetadata.ObjectSet;
+    readonly photo: $SingleLinkAccessor<Photo>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CanonicalTargetId'
+     *   display name: 'AppliedAt'
      */
-    readonly canonicalTargetId: $PropType['string'] | undefined;
+    readonly appliedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +52,27 @@ export namespace PhotoFile {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'EditId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly editId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EditKind'
      */
-    readonly entityId: $PropType['string'];
+    readonly editKind: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EditState'
+     */
+    readonly editState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +82,9 @@ export namespace PhotoFile {
     /**
      *   property status: active
      *
-     *   display name: 'FileModifiedAt'
+     *   display name: 'FilterName'
      */
-    readonly fileModifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FilePath'
-     */
-    readonly filePath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FileSizeBytes'
-     */
-    readonly fileSizeBytes: $PropType['integer'] | undefined;
+    readonly filterName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,21 +94,21 @@ export namespace PhotoFile {
     /**
      *   property status: active
      *
-     *   display name: 'IsMetadataDenied'
+     *   display name: 'PhotoId'
      */
-    readonly isMetadataDenied: $PropType['boolean'] | undefined;
+    readonly photoId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OntologyVerificationState'
+     *   display name: 'RevertedAt'
      */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    readonly revertedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepositoryAnchorId'
+     *   display name: 'RotationDegrees'
      */
-    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    readonly rotationDegrees: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -128,35 +124,35 @@ export namespace PhotoFile {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhotoFile, PhotoFile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Edit, Edit.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhotoFile.Props = keyof PhotoFile.Props,
-  > = $Osdk.Instance<PhotoFile, OPTIONS, K>;
+    K extends keyof Edit.Props = keyof Edit.Props,
+  > = $Osdk.Instance<Edit, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhotoFile.Props = keyof PhotoFile.Props,
+    K extends keyof Edit.Props = keyof Edit.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhotoFile extends $ObjectTypeDefinition {
+export interface Edit extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhotoFile';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Edit';
+  primaryKeyApiName: 'editId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhotoFile.ObjectSet;
-    props: PhotoFile.Props;
-    linksType: PhotoFile.Links;
-    strictProps: PhotoFile.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PhotoFile';
-    description: 'An individual image file discovered via fs/browse, representing the raw artifact before metadata extraction.';
-    displayName: 'Photo File';
+    objectSet: Edit.ObjectSet;
+    props: Edit.Props;
+    linksType: Edit.Links;
+    strictProps: Edit.StrictProps;
+    requiredProps: 'editId';
+    apiName: 'Edit';
+    description: 'A non-destructive edit of a photo (orient, crop, filter or adjust) that can be reverted.';
+    displayName: 'Edit';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -170,20 +166,18 @@ export interface PhotoFile extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      album: $ObjectMetadata.Link<PhotoAlbum, false>;
-      fallbackFlags: $ObjectMetadata.Link<FallbackDateFlag, true>;
-      metadataRecords: $ObjectMetadata.Link<PhotoMetadata, true>;
+      photo: $ObjectMetadata.Link<Photo, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'editId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CanonicalTargetId'
+       *   display name: 'AppliedAt'
        */
-      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +187,27 @@ export interface PhotoFile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'EditId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      editId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EditKind'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      editKind: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EditState'
+       */
+      editState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,21 +217,9 @@ export interface PhotoFile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileModifiedAt'
+       *   display name: 'FilterName'
        */
-      fileModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FilePath'
-       */
-      filePath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FileSizeBytes'
-       */
-      fileSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      filterName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -235,21 +229,21 @@ export interface PhotoFile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMetadataDenied'
+       *   display name: 'PhotoId'
        */
-      isMetadataDenied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      photoId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OntologyVerificationState'
+       *   display name: 'RevertedAt'
        */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      revertedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepositoryAnchorId'
+       *   display name: 'RotationDegrees'
        */
-      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      rotationDegrees: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +257,21 @@ export interface PhotoFile extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PhotoFile';
+    rid: 'ri.Edit';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'editId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhotoFile = {
+export const Edit = {
   type: 'object',
-  apiName: 'PhotoFile',
+  apiName: 'Edit',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'editId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhotoFile',
+    rid: 'ri.Edit',
   },
-} satisfies PhotoFile & { internalDoNotUseMetadata: { rid: string } } as PhotoFile;
+} satisfies Edit & { internalDoNotUseMetadata: { rid: string } } as Edit;

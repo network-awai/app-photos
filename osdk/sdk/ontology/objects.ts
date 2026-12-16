@@ -1,8 +1,12 @@
-export { FallbackDateFlag } from './objects/FallbackDateFlag.js';
+export { Album } from './objects/Album.js';
+export { AlbumItem } from './objects/AlbumItem.js';
+export { Edit } from './objects/Edit.js';
+export { FaceGroup } from './objects/FaceGroup.js';
+export { FaceTag } from './objects/FaceTag.js';
 export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { File } from './objects/File.js';
 export { SekaiShushuDomain } from './objects/SekaiShushuDomain.js';
-export { OrientTransform } from './objects/OrientTransform.js';
-export { PermissionGrant } from './objects/PermissionGrant.js';
-export { PhotoAlbum } from './objects/PhotoAlbum.js';
-export { PhotoFile } from './objects/PhotoFile.js';
+export { Photo } from './objects/Photo.js';
 export { PhotoMetadata } from './objects/PhotoMetadata.js';
+export { Person } from './objects/Person.js';
+export { Share } from './objects/Share.js';

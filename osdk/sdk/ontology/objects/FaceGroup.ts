@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhotoAlbum } from './PhotoAlbum.js';
+import type { Person } from './Person.js';
+import type { FaceTag } from './FaceTag.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,34 +16,25 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PermissionGrant {
+export namespace FaceGroup {
   export type PropertyKeys =
-    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
+    | 'faceGroupId'
     | 'governanceStatus'
-    | 'grantedAt'
-    | 'grantedTo'
-    | 'isEgressPermitted'
-    | 'ontologyVerificationState'
-    | 'repositoryAnchorId'
-    | 'scopePath'
+    | 'isHidden'
+    | 'label'
+    | 'renrakusakiPersonId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredAlbums: PhotoAlbum.ObjectSet;
+    readonly contact: $SingleLinkAccessor<Person>;
+    readonly faceTags: FaceTag.ObjectSet;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'CanonicalTargetId'
-     */
-    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +50,15 @@ export namespace PermissionGrant {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FaceGroupId'
+     */
+    readonly faceGroupId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,39 +68,21 @@ export namespace PermissionGrant {
     /**
      *   property status: active
      *
-     *   display name: 'GrantedAt'
+     *   display name: 'IsHidden'
      */
-    readonly grantedAt: $PropType['timestamp'] | undefined;
+    readonly isHidden: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GrantedTo'
+     *   display name: 'Label'
      */
-    readonly grantedTo: $PropType['string'] | undefined;
+    readonly label: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsEgressPermitted'
+     *   display name: 'RenrakusakiPersonId'
      */
-    readonly isEgressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OntologyVerificationState'
-     */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RepositoryAnchorId'
-     */
-    readonly repositoryAnchorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ScopePath'
-     */
-    readonly scopePath: $PropType['string'] | undefined;
+    readonly renrakusakiPersonId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +98,35 @@ export namespace PermissionGrant {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PermissionGrant, PermissionGrant.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<FaceGroup, FaceGroup.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PermissionGrant.Props = keyof PermissionGrant.Props,
-  > = $Osdk.Instance<PermissionGrant, OPTIONS, K>;
+    K extends keyof FaceGroup.Props = keyof FaceGroup.Props,
+  > = $Osdk.Instance<FaceGroup, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PermissionGrant.Props = keyof PermissionGrant.Props,
+    K extends keyof FaceGroup.Props = keyof FaceGroup.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PermissionGrant extends $ObjectTypeDefinition {
+export interface FaceGroup extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PermissionGrant';
-  primaryKeyApiName: 'entityId';
+  apiName: 'FaceGroup';
+  primaryKeyApiName: 'faceGroupId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PermissionGrant.ObjectSet;
-    props: PermissionGrant.Props;
-    linksType: PermissionGrant.Links;
-    strictProps: PermissionGrant.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PermissionGrant';
-    description: 'A record of a metadata permission grant, tracking who was given access to image/metadata capabilities and under what scope.';
-    displayName: 'Permission Grant';
+    objectSet: FaceGroup.ObjectSet;
+    props: FaceGroup.Props;
+    linksType: FaceGroup.Links;
+    strictProps: FaceGroup.StrictProps;
+    requiredProps: 'faceGroupId';
+    apiName: 'FaceGroup';
+    description: 'A group of faces the library recognises as one person, optionally linked to a renrakusaki contact.';
+    displayName: 'Person';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,18 +140,13 @@ export interface PermissionGrant extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredAlbums: $ObjectMetadata.Link<PhotoAlbum, true>;
+      contact: $ObjectMetadata.Link<Person, false>;
+      faceTags: $ObjectMetadata.Link<FaceTag, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'faceGroupId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'CanonicalTargetId'
-       */
-      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +162,15 @@ export interface PermissionGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FaceGroupId'
+       */
+      faceGroupId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,39 +180,21 @@ export interface PermissionGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantedAt'
+       *   display name: 'IsHidden'
        */
-      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isHidden: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GrantedTo'
+       *   display name: 'Label'
        */
-      grantedTo: $PropertyDef<'string', 'nullable', 'single'>;
+      label: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEgressPermitted'
+       *   display name: 'RenrakusakiPersonId'
        */
-      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OntologyVerificationState'
-       */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RepositoryAnchorId'
-       */
-      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ScopePath'
-       */
-      scopePath: $PropertyDef<'string', 'nullable', 'single'>;
+      renrakusakiPersonId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +208,21 @@ export interface PermissionGrant extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PermissionGrant';
+    rid: 'ri.FaceGroup';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'label';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PermissionGrant = {
+export const FaceGroup = {
   type: 'object',
-  apiName: 'PermissionGrant',
+  apiName: 'FaceGroup',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'faceGroupId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PermissionGrant',
+    rid: 'ri.FaceGroup',
   },
-} satisfies PermissionGrant & { internalDoNotUseMetadata: { rid: string } } as PermissionGrant;
+} satisfies FaceGroup & { internalDoNotUseMetadata: { rid: string } } as FaceGroup;

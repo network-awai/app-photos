@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhotoMetadata } from './PhotoMetadata.js';
+import type { Photo } from './Photo.js';
+import type { Album } from './Album.js';
+import type { Person } from './Person.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +17,36 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OrientTransform {
+export namespace Share {
   export type PropertyKeys =
-    | 'appliedAt'
-    | 'canonicalTargetId'
+    | 'albumId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ontologyVerificationState'
-    | 'repositoryAnchorId'
-    | 'sourceOrientation'
-    | 'targetOrientation'
+    | 'granteeKind'
+    | 'granteePersonId'
+    | 'photoId'
+    | 'revokedAt'
+    | 'sharedAt'
+    | 'shareId'
+    | 'shareState'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceMetadata: $SingleLinkAccessor<PhotoMetadata>;
+    readonly album: $SingleLinkAccessor<Album>;
+    readonly grantee: $SingleLinkAccessor<Person>;
+    readonly photo: $SingleLinkAccessor<Photo>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppliedAt'
+     *   display name: 'AlbumId'
      */
-    readonly appliedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CanonicalTargetId'
-     */
-    readonly canonicalTargetId: $PropType['string'] | undefined;
+    readonly albumId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +62,6 @@ export namespace OrientTransform {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,27 +74,45 @@ export namespace OrientTransform {
     /**
      *   property status: active
      *
-     *   display name: 'OntologyVerificationState'
+     *   display name: 'GranteeKind'
      */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    readonly granteeKind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepositoryAnchorId'
+     *   display name: 'GranteePersonId'
      */
-    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    readonly granteePersonId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceOrientation'
+     *   display name: 'PhotoId'
      */
-    readonly sourceOrientation: $PropType['integer'] | undefined;
+    readonly photoId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetOrientation'
+     *   display name: 'RevokedAt'
      */
-    readonly targetOrientation: $PropType['integer'] | undefined;
+    readonly revokedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SharedAt'
+     */
+    readonly sharedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShareId'
+     */
+    readonly shareId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShareState'
+     */
+    readonly shareState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +128,35 @@ export namespace OrientTransform {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OrientTransform, OrientTransform.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Share, Share.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OrientTransform.Props = keyof OrientTransform.Props,
-  > = $Osdk.Instance<OrientTransform, OPTIONS, K>;
+    K extends keyof Share.Props = keyof Share.Props,
+  > = $Osdk.Instance<Share, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OrientTransform.Props = keyof OrientTransform.Props,
+    K extends keyof Share.Props = keyof Share.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OrientTransform extends $ObjectTypeDefinition {
+export interface Share extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OrientTransform';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Share';
+  primaryKeyApiName: 'shareId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OrientTransform.ObjectSet;
-    props: OrientTransform.Props;
-    linksType: OrientTransform.Links;
-    strictProps: OrientTransform.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OrientTransform';
-    description: 'A computed orient correction record produced by the photos_orient WASM module, normalizing image orientation.';
-    displayName: 'Orient Transform';
+    objectSet: Share.ObjectSet;
+    props: Share.Props;
+    linksType: Share.Links;
+    strictProps: Share.StrictProps;
+    requiredProps: 'shareId';
+    apiName: 'Share';
+    description: 'A photo or album shared with a renrakusaki contact or by link. Creating one is an external transmission gated by the KOTOBA-164 consent rule.';
+    displayName: 'Share';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,24 +170,20 @@ export interface OrientTransform extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceMetadata: $ObjectMetadata.Link<PhotoMetadata, false>;
+      album: $ObjectMetadata.Link<Album, false>;
+      grantee: $ObjectMetadata.Link<Person, false>;
+      photo: $ObjectMetadata.Link<Photo, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'shareId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppliedAt'
+       *   display name: 'AlbumId'
        */
-      appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CanonicalTargetId'
-       */
-      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      albumId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +199,6 @@ export interface OrientTransform extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,27 +211,45 @@ export interface OrientTransform extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OntologyVerificationState'
+       *   display name: 'GranteeKind'
        */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      granteeKind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepositoryAnchorId'
+       *   display name: 'GranteePersonId'
        */
-      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      granteePersonId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceOrientation'
+       *   display name: 'PhotoId'
        */
-      sourceOrientation: $PropertyDef<'integer', 'nullable', 'single'>;
+      photoId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetOrientation'
+       *   display name: 'RevokedAt'
        */
-      targetOrientation: $PropertyDef<'integer', 'nullable', 'single'>;
+      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SharedAt'
+       */
+      sharedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShareId'
+       */
+      shareId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShareState'
+       */
+      shareState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +263,21 @@ export interface OrientTransform extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OrientTransform';
+    rid: 'ri.Share';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'shareId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OrientTransform = {
+export const Share = {
   type: 'object',
-  apiName: 'OrientTransform',
+  apiName: 'Share',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'shareId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OrientTransform',
+    rid: 'ri.Share',
   },
-} satisfies OrientTransform & { internalDoNotUseMetadata: { rid: string } } as OrientTransform;
+} satisfies Share & { internalDoNotUseMetadata: { rid: string } } as Share;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhotoAlbum } from './PhotoAlbum.js';
+import type { Photo } from './Photo.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,7 +19,7 @@ export namespace SekaiShushuDomain {
   export type PropertyKeys = 'canonicalCode' | 'domainId';
 
   export interface Links {
-    readonly appPhotosDomainItems: PhotoAlbum.ObjectSet;
+    readonly appPhotosDomainItems: Photo.ObjectSet;
   }
 
   export interface Props {
@@ -76,7 +76,7 @@ export interface SekaiShushuDomain extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      appPhotosDomainItems: $ObjectMetadata.Link<PhotoAlbum, true>;
+      appPhotosDomainItems: $ObjectMetadata.Link<Photo, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'domainId';
