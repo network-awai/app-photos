@@ -1,7 +1,7 @@
 (ns photos.orient
   "photos 判定コア — itonami dapp bundle（pure, :effects #{}）。
 
-  写真の向き・capability・撮影時刻の判定（正本: src/app_photos/model.cljk）:
+  写真の向き・capability・撮影時刻の判定（正本: src/app_shashin/model.cljk）:
 
   - **EXIF orientation 5-8 は幅高さを入れ替える**。「無視する viewer は縦位置
     の写真を横位置に報告し、アスペクト比駆動のレイアウトがすべて誤った

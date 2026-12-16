@@ -1,4 +1,4 @@
-# app-photos
+# app-shashin
 
 **Photos, on [`mokuroku`](https://github.com/kotoba-lang/mokuroku).** An album
 of images with the metadata that came out of the camera.

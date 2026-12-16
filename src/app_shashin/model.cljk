@@ -1,4 +1,4 @@
-(ns app-photos.model
+(ns app-shashin.model
   "Photos' domain: images with the metadata that came out of the camera.
 
   Two capabilities. `fs/browse` finds the files; `image/metadata` opens them
@@ -27,7 +27,7 @@
   ([] (descriptor "Library"))
   ([album]
    (source/descriptor
-    {:id :app-photos/album
+    {:id :app-shashin/album
      :item-kind :image
      :label album
      :capability metadata-capability

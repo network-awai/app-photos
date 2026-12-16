@@ -1,7 +1,7 @@
-export const REPO_FULL_NAME = "network-awai/app-photos" as const;
-export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-photos-v1" as const;
+export const REPO_FULL_NAME = "network-awai/app-shashin" as const;
+export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-shashin-v1" as const;
 export const ONTOLOGY_NAMESPACE = "network.awai.appphotos" as const;
-export const ONTOLOGY_API_NAME = "networkAwaiAppPhotos" as const;
+export const ONTOLOGY_API_NAME = "networkAwaiAppShashin" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Photos on Mokuroku" as const;
 export const ONTOLOGY_SUMMARY = "Ontology for a photo album application that separates filesystem browsing from EXIF metadata extraction, models fallback date provenance, and governs permission grants and orient transforms." as const;
 export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
@@ -27,7 +27,7 @@ export const CROSS_ONTOLOGY_LINKS = [
   }
 ] as const;
 export const MD_DOCS_INDEXED = 2 as const;
-export const SDK_PACKAGE_NAME = "@itonami/app-photos-osdk/1" as const;
+export const SDK_PACKAGE_NAME = "@itonami/app-shashin-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;

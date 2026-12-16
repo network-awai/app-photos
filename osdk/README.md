@@ -1,7 +1,7 @@
 <!-- Auto-generated from osdk/ontology.mts + osdk/ontology.oac.kotoba. Do not hand-edit. -->
-# network-awai/app-photos — Palantir OSDK & Kotoba OaC
+# network-awai/app-shashin — Palantir OSDK & Kotoba OaC
 
-- **Ontology RID**: `ri.ontology.main.ontology.network-awai-app-photos-v1`
+- **Ontology RID**: `ri.ontology.main.ontology.network-awai-app-shashin-v1`
 - **Display Name**: Photos on Mokuroku
 - **Verification State**: `hypothesis`
 - **Canonical Interface**: `gov.DomainGovernedArtifact` (zero local interface duplication)

@@ -1,6 +1,6 @@
-(ns app-photos.source
+(ns app-shashin.source
   "The `image/metadata` seam. Nothing here opens a file."
-  (:require [app-photos.model :as model]
+  (:require [app-shashin.model :as model]
             [mokuroku.source :as source]))
 
 (defrecord AlbumSource [album read-fn]
