@@ -1,7 +1,5 @@
-// Orientation parity with the preserved app-shashin CLJK model and photos_orient
-// guest: EXIF orientations 5-8 swap the displayed width and height. The React
-// layer only renders the result; the CLJK source remains in place for follow-up
-// retirement.
+// EXIF orientations 5-8 swap the displayed width and height for the current
+// React screen. The orientation rule is implemented here in TypeScript.
 export const ROTATED_ORIENTATIONS = new Set([5, 6, 7, 8]);
 
 export function displayedDimensions(input: { width?: unknown; height?: unknown; orientation?: unknown }): [number, number] | undefined {

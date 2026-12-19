@@ -35,8 +35,9 @@ the wrong slot.
 ## Test
 
 ```sh
-kbb -M:local:test
-kbb -M:lint
+pnpm install --frozen-lockfile
+pnpm run typecheck
+pnpm run test:unit
+pnpm run test:osdk
+pnpm run build
 ```
-
-design-quality: 100.00 on album / selection / awaiting-grant (2026-08-03).
