@@ -12,7 +12,12 @@
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "paths": { "@app/osdk": ["./osdk/sdk/index.ts"] },
+    "baseUrl": ".",
+    "paths": {
+      "@app/osdk": ["./osdk/sdk/index.ts"],
+      "@awai/ui/react": ["./vendor/awai-ui/react/index.d.ts"],
+      "@awai/ui/style.css": ["./vendor/awai-ui/awai-ui.css"]
+    },
     "types": ["node", "vite/client", "@testing-library/jest-dom/vitest"]
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "test/unit/**/*.ts", "test/unit/**/*.tsx", "scripts/*.mts"]

@@ -2,6 +2,8 @@
 // @osdk/client -> @osdk/react provider -> the app's screens.
 // Shared verbatim by app-hozon, app-fairu and app-shashin.
 import { OsdkProvider } from "@osdk/react";
+import { OsdkThemeProvider } from "@osdk/react-components/experimental/theme";
+import { bind_native } from "@awai/ui/react";
 import { StrictMode, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import metadata from "../../osdk/ontology-metadata.json";
@@ -30,11 +32,14 @@ export async function startApp(appId: string, Root: ComponentType<RootProps>, re
   const initialOpen = await host.pendingOpen();
   createRoot(el).render(
     <StrictMode>
-      <OsdkProvider client={engine.createClient()}>
-        <AppProvider host={host} reasons={reasons}>
-          <Root engine={engine} initialOpen={initialOpen} />
-        </AppProvider>
-      </OsdkProvider>
+      <OsdkThemeProvider defaultTheme="system">
+        <OsdkProvider client={engine.createClient()}>
+          <AppProvider host={host} reasons={reasons}>
+            <Root engine={engine} initialOpen={initialOpen} />
+          </AppProvider>
+        </OsdkProvider>
+      </OsdkThemeProvider>
     </StrictMode>,
   );
+  bind_native(document.documentElement);
 }
