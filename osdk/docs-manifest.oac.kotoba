@@ -6,7 +6,7 @@
   (:schema-version "kotoba/oac/v1")
   (:authority "network-awai/app-shashin")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
-  (:md-count 2)
+  (:md-count 1)
   (:full-text-held false)
 
   (instance :gov/DocumentationArtifact :md/doc-1
@@ -14,11 +14,5 @@
     (:md/role :readme)
     (:md/bytes 1652)
     (:md/sha256 "08e61ee402c9c0d5c997293975234aefc57f0936dd6306169b89530ddfe1fc1f"))
-
-  (instance :gov/DocumentationArtifact :md/doc-2
-    (:md/path "docs/photos-orient-aiueos-dapp.md")
-    (:md/role :doc)
-    (:md/bytes 2575)
-    (:md/sha256 "5b0332ef6090ffc246258950a6487a71f5026aa4e69542b4aae46d9786a4eeee"))
 
 )
