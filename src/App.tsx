@@ -7,6 +7,7 @@ import { loadSample } from "./osdk/sample";
 import { AlbumScreen, AlbumsScreen, LibraryScreen, PeopleScreen, PersonScreen } from "./screens/collections";
 import { DriveFileScreen, PhotoScreen } from "./screens/photo";
 import { PhotosScreen, type Nav } from "./screens/photos";
+import { PhotoScreen as PhotoLibraryScreen } from "./PhotoScreen";
 import { BottomNav, useApp, type Tab } from "./ui/kit";
 import { useStack } from "./ui/useStack";
 
@@ -64,7 +65,7 @@ export function App({ engine, initialOpen }: RootProps) {
   else if (tab === "albums") screen = <AlbumsScreen go={stack.push} />;
   else if (tab === "people") screen = <PeopleScreen go={stack.push} />;
   else if (tab === "library") screen = <LibraryScreen go={stack.push} onLoadSample={sample} empty={empty} />;
-  else screen = <PhotosScreen go={stack.push} />;
+  else screen = new URLSearchParams(window.location.search).get("react") === "1" ? <PhotoLibraryScreen /> : <PhotosScreen go={stack.push} />;
   return (
     <div className="app">
       {screen}

@@ -1,0 +1,8 @@
+.shashin-shell { min-block-size: 100dvh; padding: 24px 20px 104px; box-sizing: border-box; }
+.shashin-layout { display: grid; gap: 16px; }
+.shashin-toolbar { display: flex; flex-wrap: wrap; gap: 12px; }
+.shashin-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.shashin-thumb { width: 100%; display: flex; flex-direction: column; gap: 4px; min-block-size: 88px; padding: 12px; border: 1px solid var(--awai-border); border-radius: 12px; background: var(--awai-background); color: inherit; text-align: start; }
+.shashin-thumb[aria-current="page"] { border-color: var(--awai-primary); background: var(--awai-container); }
+.shashin-day { font-size: .875rem; font-weight: 600; color: var(--awai-muted); margin-block: 16px 8px; }
+@media (min-width: 60rem) { .shashin-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
